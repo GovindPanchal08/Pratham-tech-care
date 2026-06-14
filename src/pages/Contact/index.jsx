@@ -17,7 +17,7 @@ import PageHero from '../../components/common/PageHero';
 import { FormField, TextInput, TextArea, SelectInput } from '../../components/forms/FormComponents';
 import { SEO } from '../../constants/seo';
 import { CONTACT_INFO, SERVICE_OPTIONS, FORM_FIELDS } from '../../constants/contact';
-import { submitContactForm } from '../../services/contactService';
+import { submitContactForm } from '../../services/storage';
 
 const iconMap = {
   Phone,
