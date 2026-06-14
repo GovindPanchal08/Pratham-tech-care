@@ -20,13 +20,12 @@ export const CONTACT_INFO = [
     label: 'Visit Us',
     value: SITE_CONFIG.address.line1,
     value2: SITE_CONFIG.address.line2,
-    href: 'https://maps.google.com/?q=Andheri+East+Mumbai',
+    href: 'https://maps.google.com/?q=19.0695591,72.8446426',
   },
   {
     icon: 'Clock',
     label: 'Business Hours',
     value: 'Mon–Sat: 9:00 AM – 7:00 PM',
-    // value2: 'Emergency Support: 24×7',
   },
 ];
 

@@ -1,30 +1,6 @@
 import { Link } from 'react-router-dom';
-import { motion, useAnimationControls, useReducedMotion } from 'framer-motion';
-import {
-  Server,
-  Settings,
-  Network,
-  Shield,
-  Cloud,
-  Briefcase,
-  Award,
-  Clock,
-  Users,
-  TrendingUp,
-  FileCheck,
-  Building2,
-  Heart,
-  Factory,
-  GraduationCap,
-  ShoppingCart,
-  Truck,
-  Hotel,
-  Home as HomeIcon,
-  ArrowRight,
-  ChevronRight,
-  Star,
-  ArrowUpRight,
-} from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { Home as HomeIcon, ArrowRight } from 'lucide-react';
 import * as LucideIcons from 'lucide-react';
 import SEOHead from '../../components/common/SEOHead';
 import SectionHeader from '../../components/common/SectionHeader';
@@ -33,30 +9,6 @@ import heroImg from '../../assets/IT.png';
 import { SEO } from '../../constants/seo';
 import { SERVICES } from '../../constants/services';
 import { CLIENTS, INDUSTRIES } from '../../constants/clients';
-import { WHY_CHOOSE_US, TECH_STACK } from '../../constants/theme';
-import React from 'react';
-
-const iconMap = {
-  Server,
-  Settings,
-  Network,
-  Shield,
-  Cloud,
-  Briefcase,
-  Award,
-  Clock,
-  Users,
-  TrendingUp,
-  FileCheck,
-  Building2,
-  Heart,
-  Factory,
-  GraduationCap,
-  ShoppingCart,
-  Truck,
-  Hotel,
-  Home: HomeIcon,
-};
 
 const PROCESS = [
   {
@@ -80,6 +32,7 @@ const PROCESS = [
     desc: 'We provide ongoing technical support and AMC services to keep your operations running smoothly.',
   },
 ];
+
 const DynamicIcon = ({ name, size = 20, className = '' }) => {
   const IconComponent = LucideIcons[name];
   if (!IconComponent) {
@@ -198,14 +151,14 @@ function Hero() {
                 }}
                 className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover/hero-img:scale-103"
               />
-              {/* Pinterest-style Link Indicator in Bottom-Right */}
+              {/* Pinterest-style Link Indicator in Bottom-Right
               <Link
                 to="/contact"
                 title="Get in Touch"
                 className="absolute bottom-4 right-4 w-10 h-10 rounded-full bg-white text-slate-900 flex items-center justify-center shadow-lg transition-all duration-200 hover:scale-110 cursor-pointer z-10 hover:bg-slate-50 border border-slate-100"
               >
                 <ArrowUpRight className="rotate-180 text-slate-900" size={18} strokeWidth={2.5} />
-              </Link>
+              </Link> */}
             </div>
           </motion.div>
         </motion.div>
@@ -237,7 +190,7 @@ function ServicesGrid() {
         <SectionHeader
           tag="What We Do"
           title="Complete Technology Solutions for Modern Businesses"
-          subtitle="From infrastructure design to 24×7 managed support — we handle your entire IT ecosystem so you can focus on your business."
+          subtitle="From infrastructure design to fully managed support—we handle your entire IT ecosystem so you can focus on growing your business."
         />
         <motion.div
           variants={containerVariants}
@@ -272,88 +225,74 @@ function ServicesGrid() {
 
 function WhyUs() {
   const shouldReduce = useReducedMotion();
-  const highlights = WHY_CHOOSE_US.slice(0, 3);
 
-  const proofPoints = [
-    { value: '25+', label: 'Businesses Served' },
-    { value: '4hr', label: 'Avg. Response Time' },
-    { value: '8+', label: 'Years of Experience' },
+  const chunks = [
+    'Led by professionals with over a decade of industry experience.',
+    'We combine practical expertise and a customer-first approach to deliver reliable technology solutions.',
+    'From day-to-day technical support to complete IT infrastructure projects, we help businesses operate smoothly, securely, and efficiently.',
   ];
 
   return (
-    <section className="section-padding bg-bg-subtle border-y border-border">
+    <section className="section-padding bg-bg-subtle border-y border-border overflow-hidden">
       <div className="container-xl">
-        <SectionHeader
-          tag="Why Pratham Tech Care"
-          title="Reliable Technology. Trusted Support."
-          subtitle="Deep expertise. Real commitment. Measurable outcomes."
-        />
+        <SectionHeader tag="Why Pratham Tech Care" title="Reliable Technology. Trusted Support." />
 
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-80px' }}
-          variants={{
-            hidden: {},
-            visible: { transition: { staggerChildren: shouldReduce ? 0 : 0.1 } },
-          }}
-          className="grid grid-cols-1 md:grid-cols-3 gap-5"
-        >
-          {highlights.map((item, i) => (
-            <motion.div
-              key={item.title}
-              variants={
-                shouldReduce
-                  ? {}
-                  : {
-                      hidden: { opacity: 0, y: 16 },
-                      visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: 'easeOut' } },
-                    }
-              }
-              whileHover={shouldReduce ? {} : { y: -4, transition: { duration: 0.2 } }}
-              className="group relative bg-bg rounded-2xl border border-border p-8 overflow-hidden hover:border-accent/30 transition-colors duration-200 flex flex-col"
-            >
-              {/* top glow line */}
-              <div className="absolute top-0 left-8 right-8 h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
-              {/* icon + number */}
-              <div className="flex items-start justify-between mb-6">
-                <div className="w-11 h-11 rounded-xl bg-accent/10 flex items-center justify-center group-hover:bg-accent/15 transition-colors duration-200 shrink-0">
-                  <DynamicIcon name={item.icon} size={20} className="text-accent" />
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-16">
+          {/* left marker column */}
+          <div className="lg:col-span-3">
+            <div className="lg:sticky lg:top-32 flex flex-col gap-6">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center shrink-0">
+                  <DynamicIcon name="Quote" size={18} className="text-accent" />
                 </div>
-                <span className="text-xs font-semibold tracking-widest text-text-tertiary">
-                  0{i + 1}
-                </span>
+                <div className="h-px flex-1 bg-border" />
               </div>
-
-              {/* title + description */}
-              <h3 className="font-headings font-semibold text-text-primary text-base mb-2 leading-snug">
-                {item.title}
-              </h3>
-              <p className="text-sm text-text-secondary leading-relaxed flex-1">
-                {item.description}
+              <p className="text-xs text-text-tertiary leading-relaxed max-w-[180px]">
+                A short statement on how we approach every engagement.
               </p>
+            </div>
+          </div>
 
-              {/* proof point */}
-              <div className="mt-8 pt-5 border-t border-border flex items-center justify-between">
-                <div>
-                  <p className="text-2xl font-headings font-bold text-text-primary leading-none mb-1">
-                    {proofPoints[i].value}
-                  </p>
-                  <p className="text-xs text-text-secondary font-medium">{proofPoints[i].label}</p>
-                </div>
-                {/* subtle arrow indicator */}
-                <div className="w-8 h-8 rounded-full border border-border flex items-center justify-center group-hover:border-accent/40 group-hover:bg-accent/5 transition-colors duration-200">
-                  <DynamicIcon
-                    name="ArrowUpRight"
-                    size={14}
-                    className="text-text-tertiary group-hover:text-accent transition-colors duration-200"
-                  />
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
+          {/* reveal text — one-time on scroll into view */}
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: '-100px' }}
+            variants={{
+              hidden: {},
+              visible: { transition: { staggerChildren: shouldReduce ? 0 : 0.18 } },
+            }}
+            className="lg:col-span-9 space-y-6 lg:space-y-8"
+          >
+            {chunks.map((chunk, i) => (
+              <motion.div
+                key={i}
+                variants={
+                  shouldReduce
+                    ? {}
+                    : {
+                        hidden: { opacity: 0, x: 24 },
+                        visible: {
+                          opacity: 1,
+                          x: 0,
+                          transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
+                        },
+                      }
+                }
+                className="flex gap-5 lg:gap-8"
+              >
+                <span className="font-headings font-bold text-sm lg:text-base text-accent shrink-0 pt-1 w-6 lg:w-8">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <p
+                  className={`leading-relaxed text-text-primary ${i === 0 ? 'text-xl lg:text-3xl font-semibold' : 'text-base lg:text-lg text-text-secondary'}`}
+                >
+                  {chunk}
+                </p>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
       </div>
     </section>
   );
@@ -545,9 +484,11 @@ function TechExpertise() {
                   <motion.div
                     whileTap={shouldReduce ? {} : { rotate: -6 }}
                     transition={{ duration: 0.2 }}
-                    className="w-11 h-11 rounded-xl bg-accent/10 flex items-center justify-center"
+                    className="w-11 h-11 rounded-xl bg-secondary/10 flex items-center justify-center"
                   >
-                    <span className="font-headings font-bold text-sm text-accent">{step.step}</span>
+                    <span className="font-headings font-bold text-sm text-secondary">
+                      {step.step}
+                    </span>
                   </motion.div>
                   <span className="text-[10px] font-semibold tracking-widest text-text-tertiary">
                     {String(i + 1).padStart(2, '0')} / {String(PROCESS.length).padStart(2, '0')}

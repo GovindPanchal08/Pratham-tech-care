@@ -1,80 +1,42 @@
-import { createContext, useContext, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
+import { useLocation } from 'react-router-dom';
 import Lenis from 'lenis';
-import { useFrame, MotionConfig, motion as m } from 'framer-motion';
-
-const LenisContext = createContext(null);
-
-export function useLenis() {
-  return useContext(LenisContext);
-}
-
-export default function SmoothScroll({ children, options = {} }) {
+export default function SmoothScroll({ children }) {
   const lenisRef = useRef(null);
-  const [lenis, setLenis] = useState(null);
-
+  const location = useLocation();
   useEffect(() => {
-    const instance = new Lenis({
-      duration: 0.8,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // expo-out
+    // Initialize Lenis with custom smooth easing curve
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: 'vertical',
       gestureOrientation: 'vertical',
       smoothWheel: true,
-      smoothTouch: false, // smoother native feel on touch devices
-      touchMultiplier: 1.2,
-      ...options,
+      wheelMultiplier: 1,
+      touchMultiplier: 1.5,
     });
-
-    lenisRef.current = instance;
-    setLenis(instance);
-
-    // Drive Lenis's internal raf loop manually so we can sync it with
-    // framer-motion's frame loop below.
+    lenisRef.current = lenis;
+    // Handle frame updates
+    let animationFrameId;
     function raf(time) {
-      instance.raf(time);
+      lenis.raf(time);
+      animationFrameId = requestAnimationFrame(raf);
     }
-
-    // We hook into framer-motion's frame loop (via requestAnimationFrame
-    // fallback) so whileInView triggers + scroll listeners read the
-    // smoothed scroll position, not the raw native one.
-    let rafId;
-    function loop(time) {
-      raf(time);
-      rafId = requestAnimationFrame(loop);
-    }
-    rafId = requestAnimationFrame(loop);
-
+    animationFrameId = requestAnimationFrame(raf);
+    // Bind lenis to window object for potential external controls/debugging
+    window.lenis = lenis;
+    // Clean up on component unmount
     return () => {
-      cancelAnimationFrame(rafId);
-      instance.destroy();
-      lenisRef.current = null;
-      setLenis(null);
+      cancelAnimationFrame(animationFrameId);
+      lenis.destroy();
+      window.lenis = null;
     };
   }, []);
-
-  return (
-    <LenisContext.Provider value={lenis}>
-      <MotionConfig reducedMotion="user">{children}</MotionConfig>
-    </LenisContext.Provider>
-  );
-}
-
-export function useLenisScrollTo() {
-  const lenis = useLenis();
-
-  return (target, opts = {}) => {
-    if (!lenis) {
-      if (typeof target === 'string') {
-        document.querySelector(target)?.scrollIntoView({ behavior: 'smooth' });
-      } else {
-        window.scrollTo({ top: target, behavior: 'smooth' });
-      }
-      return;
+  // Scroll to top instantly when pathname changes to replicate normal page load
+  useEffect(() => {
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { immediate: true });
     }
-
-    lenis.scrollTo(target, {
-      duration: 0.8,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      ...opts,
-    });
-  };
+  }, [location.pathname]);
+  return children;
 }

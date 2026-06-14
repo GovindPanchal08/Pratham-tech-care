@@ -45,7 +45,7 @@ export default function ServicesPage() {
       <SEOHead {...SEO.services} />
       <PageHero
         tag="Our Services"
-        title="End-to-End IT Services for Enterprise"
+        title="End-to-End IT Services for business or enterprises"
         subtitle="Comprehensive IT solutions spanning infrastructure, security, cloud, and managed services — all from a single, trusted partner."
         breadcrumbs={[{ label: 'Services' }]}
       />
@@ -103,8 +103,7 @@ export default function ServicesPage() {
                             <DynamicIcon name={service.icon} size={16} className="text-white" />
                           </div>
                           <p className="text-[10px] font-semibold tracking-widest uppercase text-white/70">
-                            Service {String(i + 1).padStart(2, '0')} /{' '}
-                            {String(servicesToRender.length).padStart(2, '0')}
+                            Service {String(i + 1).padStart(2, '0')}
                           </p>
                         </div>
                         <h2 className="font-headings text-xl lg:text-2xl font-bold text-white leading-snug max-w-[85%]">

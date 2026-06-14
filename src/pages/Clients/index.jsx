@@ -1,35 +1,15 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import {
-  Building2,
-  Heart,
-  Factory,
-  GraduationCap,
-  ShoppingCart,
-  Truck,
-  Hotel,
-  Home as HomeIcon,
-  CheckCircle,
-} from 'lucide-react';
 import * as LucideIcons from 'lucide-react';
+import { CheckCircle } from 'lucide-react';
 
 import SEOHead from '../../components/common/SEOHead';
 import PageHero from '../../components/common/PageHero';
 import SectionHeader from '../../components/common/SectionHeader';
 import CTABanner from '../../components/sections/CTABanner';
+import ClientShowcase from '../../components/sections/ClientShowcase';
 import { SEO } from '../../constants/seo';
-import { CLIENTS, INDUSTRIES, CASE_STUDIES } from '../../constants/clients';
-import ClientDirectory from '../../components/sections/ClientDirectory';
+import { CASE_STUDIES } from '../../constants/clients';
 import { SITE_CONFIG } from '../../constants/siteConfig';
-const iconMap = {
-  Building2,
-  Heart,
-  Factory,
-  GraduationCap,
-  ShoppingCart,
-  Truck,
-  Hotel,
-  Home: HomeIcon,
-};
 
 const DynamicIcon = ({ name, size = 20, className = '' }) => {
   const IconComponent = LucideIcons[name];
@@ -64,94 +44,31 @@ const COLOR_MAP = {
 export default function ClientsPage() {
   const shouldReduce = useReducedMotion();
 
-  const containerVariants = {
-    hidden: {},
-    visible: {
-      transition: {
-        staggerChildren: shouldReduce ? 0 : 0.04,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 16 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: 'easeOut' } },
-  };
-
   return (
     <>
       <SEOHead {...SEO.clients} />
       <PageHero
         tag="Our Clients"
-        title={`Trusted by ${SITE_CONFIG.clients} Enterprises`}
-        subtitle={`From financial services to healthcare, manufacturing to retail — businesses across India rely on ${SITE_CONFIG.name} for mission-critical IT.`}
+        title="Powering Progress Across Industries"
+        subtitle={`From critical healthcare infrastructure to high-security fintech databases, see how ${SITE_CONFIG.name} delivers stability, security, and performance.`}
         breadcrumbs={[{ label: 'Clients' }]}
       />
-      {/* Client Grid */}
+
+      {/* Industry Showcase */}
       <section className="section-padding bg-bg">
         <div className="container-xl">
           <SectionHeader
-            tag="Our Client Portfolio"
-            title="Companies That Trust Us"
-            subtitle="A selection of the businesses we partner with across industries and geographies."
+            tag="Industry Verticals"
+            title="Solutions Tailored to Your Sector"
+            subtitle="Every industry has unique IT challenges. Explore how we architect, deploy, and manage infrastructure tuned to your compliance, uptime, and growth needs."
           />
 
-          <ClientDirectory />
-        </div>
-      </section>
-
-      {/* Industries */}
-      <section className="section-padding bg-bg-subtle border-y border-border">
-        <div className="container-xl">
-          <SectionHeader
-            tag="Industries Served"
-            title="Deep Vertical Expertise"
-            subtitle="We understand that different industries have different compliance requirements, risk profiles, and operational patterns. Our solutions are tailored accordingly."
-          />
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            {INDUSTRIES.map((industry, i) => (
-              <motion.div
-                key={industry.name}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={shouldReduce ? { duration: 0 } : { duration: 0.35, delay: i * 0.05 }}
-                whileHover={{ y: -3, transition: { duration: 0.18 } }}
-                className="group relative bg-bg border border-border rounded-2xl p-6 overflow-hidden hover:border-accent/30 transition-colors duration-200 flex flex-col"
-              >
-                {/* top glow */}
-                <div className="absolute top-0 left-5 right-5 h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
-                {/* index + icon row */}
-                <div className="flex items-start justify-between mb-5">
-                  <div className="w-11 h-11 rounded-xl bg-accent/10 flex items-center justify-center group-hover:bg-accent/15 transition-colors duration-200 shrink-0">
-                    <DynamicIcon name={industry?.icon} size={18} className="text-accent" />
-                  </div>
-                  <span className="text-[10px] font-semibold tracking-widest text-text-tertiary">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                </div>
-
-                {/* name */}
-                <h3 className="font-headings font-semibold text-text-primary text-sm leading-snug mb-1 flex-1">
-                  {industry.name}
-                </h3>
-
-                {/* bottom — count */}
-                <div className="mt-4 pt-3 border-t border-border flex items-center justify-between">
-                  <span className="text-[11px] text-text-tertiary font-medium">
-                    {industry.count}
-                  </span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-accent/40 group-hover:bg-accent transition-colors duration-200" />
-                </div>
-              </motion.div>
-            ))}
-          </div>
+          <ClientShowcase />
         </div>
       </section>
 
       {/* Case Studies */}
-      <section className="section-padding bg-bg">
+      <section className="section-padding bg-bg-subtle border-y border-border">
         <div className="container-xl">
           <SectionHeader
             tag="Case Studies"

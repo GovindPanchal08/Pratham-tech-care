@@ -1,29 +1,69 @@
+import { useParams, Navigate, Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import * as LucideIcons from 'lucide-react';
-import { useQuery } from '@tanstack/react-query';
-import { supabase, isSupabaseConfigured } from '../../services/supabase';
 
 import SEOHead from '../../components/common/SEOHead';
 import PageHero from '../../components/common/PageHero';
 import SectionHeader from '../../components/common/SectionHeader';
 import CTABanner from '../../components/sections/CTABanner';
 import { SEO } from '../../constants/seo';
-import { INFRASTRUCTURE_SERVICES, SUPPORT_PLANS } from '../../constants/services';
+import {
+  SERVICES,
+  SUPPORT_PLANS,
+  INFRASTRUCTURE_SERVICES,
+  NETWORKING_SERVICES,
+  HARDWARE_SERVICES,
+  SECURITY_SERVICES,
+  LICENSING_SERVICES,
+  SUPPORT_SERVICES,
+} from '../../constants/services';
 
 function DynamicIcon({ name, size = 20, strokeWidth = 1.5, className }) {
   const IconComponent = LucideIcons[name] || LucideIcons.HelpCircle;
   return <IconComponent size={size} strokeWidth={strokeWidth} className={className} />;
 }
 
-export default function ITInfrastructurePage() {
+// maps each service id -> its detail sub-services array
+const DETAIL_MAP = {
+  infrastructure: INFRASTRUCTURE_SERVICES,
+  networking: NETWORKING_SERVICES,
+  hardware: HARDWARE_SERVICES,
+  security: SECURITY_SERVICES,
+  licensing: LICENSING_SERVICES,
+  support: SUPPORT_SERVICES,
+};
+
+// maps each service id -> its SEO key (adjust to match your SEO constants)
+const SEO_MAP = {
+  infrastructure: 'infrastructure',
+  networking: 'networking',
+  hardware: 'hardware',
+  security: 'security',
+  licensing: 'licensing',
+  support: 'support',
+};
+
+export default function ServiceDetailPage() {
+  const { slug } = useParams();
+  console.log(slug);
   const shouldReduce = useReducedMotion();
+
+  const service = SERVICES.find((s) => s.id === slug);
+  const detailItems = DETAIL_MAP[slug];
+  console.log(service);
+  console.log(detailItems);
+
+  // unknown slug → redirect to services index
+  if (!service || !detailItems) {
+    return <Navigate to="/services" replace />;
+  }
+
+  const seoKey = SEO_MAP[slug] || 'services';
 
   const containerVariants = {
     hidden: {},
     visible: {
-      transition: {
-        staggerChildren: shouldReduce ? 0 : 0.07,
-      },
+      transition: { staggerChildren: shouldReduce ? 0 : 0.07 },
     },
   };
 
@@ -34,21 +74,22 @@ export default function ITInfrastructurePage() {
 
   return (
     <>
-      <SEOHead {...SEO.infrastructure} />
+      <SEOHead {...(SEO[seoKey] || SEO.services)} />
+
       <PageHero
-        tag="IT Infrastructure"
-        title="Enterprise Infrastructure That Never Sleeps"
-        subtitle="We design, build, and manage rock-solid IT infrastructure — from network fabric and servers to storage and security — engineered for uptime, performance, and scale."
-        breadcrumbs={[{ label: 'Services', path: '/services' }, { label: 'IT Infrastructure' }]}
+        tag={service.title}
+        title={service.heroTitle || service.title}
+        subtitle={service.heroSubtitle || service.description}
+        breadcrumbs={[{ label: 'Services', path: '/services' }, { label: service.title }]}
       />
 
-      {/* Services Grid */}
+      {/* Detail Services Grid — dynamic per service */}
       <section className="section-padding bg-bg">
         <div className="container-xl">
           <SectionHeader
-            tag="Infrastructure Services"
+            tag={`${service.title} Capabilities`}
             title="Every Layer Covered"
-            subtitle="Our infrastructure practice covers the full stack — from physical hardware procurement to hypervisor management and everything in between."
+            subtitle={`Our ${service.title.toLowerCase()} practice covers the full range — from planning and deployment to ongoing optimization and support.`}
           />
           <motion.div
             variants={containerVariants}
@@ -57,24 +98,24 @@ export default function ITInfrastructurePage() {
             viewport={{ once: true }}
             className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"
           >
-            {INFRASTRUCTURE_SERVICES.map((svc) => (
+            {detailItems.map((item) => (
               <motion.div
-                key={svc.id}
-                id={svc.id}
+                key={item.id}
+                id={item.id}
                 variants={itemVariants}
                 className="card p-6 hover:border-accent group"
               >
                 <div className="w-10 h-10 rounded-md bg-accent-subtle text-accent flex items-center justify-center mb-4">
-                  <DynamicIcon name={svc.icon} />
+                  <DynamicIcon name={item.icon} />
                 </div>
                 <h3 className="font-headings font-semibold text-text-primary text-base mb-2">
-                  {svc.title}
+                  {item.title}
                 </h3>
                 <p className="text-sm text-text-secondary leading-relaxed mb-4">
-                  {svc.description}
+                  {item.description}
                 </p>
                 <ul className="space-y-1.5 border-t border-border pt-4">
-                  {svc.specs.map((spec) => (
+                  {item.specs.map((spec) => (
                     <li key={spec} className="flex items-center gap-2 text-xs text-text-secondary">
                       <span className="w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
                       {spec}
@@ -87,7 +128,7 @@ export default function ITInfrastructurePage() {
         </div>
       </section>
 
-      {/* Support Plans */}
+      {/* Support Plans — unchanged, same for all services */}
       <section className="section-padding bg-bg-subtle border-t border-border">
         <div className="container-xl">
           <SectionHeader
@@ -161,7 +202,7 @@ export default function ITInfrastructurePage() {
                   whileTap={shouldReduce ? {} : { scale: 0.98 }}
                   transition={{ duration: 0.15 }}
                 >
-                  <a
+                  <Link
                     href="/contact"
                     className={`block text-center text-sm font-semibold py-2.5 px-4 rounded-lg transition-colors duration-150 ${
                       plan.highlight
@@ -170,7 +211,7 @@ export default function ITInfrastructurePage() {
                     }`}
                   >
                     Get Started
-                  </a>
+                  </Link>
                 </motion.div>
               </motion.div>
             ))}
@@ -179,8 +220,8 @@ export default function ITInfrastructurePage() {
       </section>
 
       <CTABanner
-        title="Need a custom infrastructure solution?"
-        subtitle="Our architects work with you to design infrastructure that fits your exact requirements and budget."
+        title={`Need a custom ${service.title.toLowerCase()} solution?`}
+        subtitle="Our specialists work with you to design a solution that fits your exact requirements and budget."
         primaryLabel="Schedule a Discovery Call"
         secondaryLabel="View All Services"
         secondaryHref="/services"

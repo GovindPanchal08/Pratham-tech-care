@@ -2,21 +2,26 @@ import { Outlet, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
+import SmoothScroll from '../components/common/SmoothScroll';
+import ScrollToTop from '../components/ui/ScrollToTop';
 
 export default function MainLayout() {
-  const { pathname } = useLocation();
+  // const { pathname } = useLocation();
 
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [pathname]);
+  // useEffect(() => {
+  //   window.scrollTo({ top: 0, behavior: 'instant' });
+  // }, [pathname]);
 
   return (
-    <div className="flex flex-col min-h-screen">
-      <Navbar />
-      <main className="flex-1 pt-16 lg:pt-18">
-        <Outlet />
-      </main>
-      <Footer />
-    </div>
+    <SmoothScroll>
+      <div className="flex flex-col min-h-screen">
+        <Navbar />
+        <main className="flex-1 pt-16 lg:pt-18">
+          <Outlet />
+        </main>
+        <Footer />
+        <ScrollToTop />
+      </div>
+    </SmoothScroll>
   );
 }

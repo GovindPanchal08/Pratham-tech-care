@@ -20,7 +20,7 @@ export default function SectionHeader({ tag, title, subtitle, center = false, li
       ${
         light
           ? 'text-white/90 bg-white/10 border-white/15'
-          : 'text-secondary bg-secondary/10 border-secondary/15'
+          : 'text-accent bg-accent/10 border-accent/15'
       }
     `}
         >

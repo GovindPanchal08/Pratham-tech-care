@@ -5,23 +5,23 @@ import ProtectedRoute from '../components/common/ProtectedRoute';
 import AdminLayout from '../layouts/AdminLayout';
 
 // Lazy-loaded pages for code splitting
-const HomePage         = lazy(() => import('../pages/Home'));
-const AboutPage        = lazy(() => import('../pages/About'));
-const ServicesPage     = lazy(() => import('../pages/Services'));
-const ITInfraPage      = lazy(() => import('../pages/ITInfrastructure'));
-const ClientsPage      = lazy(() => import('../pages/Clients'));
-const ContactPage      = lazy(() => import('../pages/Contact'));
-const NotFoundPage     = lazy(() => import('../pages/NotFound'));
+const HomePage = lazy(() => import('../pages/Home'));
+const AboutPage = lazy(() => import('../pages/About'));
+const ServicesPage = lazy(() => import('../pages/Services'));
+const ITInfraPage = lazy(() => import('../pages/ITInfrastructure'));
+const ClientsPage = lazy(() => import('../pages/Clients'));
+const ContactPage = lazy(() => import('../pages/Contact'));
+const NotFoundPage = lazy(() => import('../pages/NotFound'));
 
 // Admin pages
-const AdminLoginPage         = lazy(() => import('../pages/Admin/Login'));
-const AdminDashboardPage     = lazy(() => import('../pages/Admin/Dashboard'));
-const AdminServicesPage      = lazy(() => import('../pages/Admin/ServicesManager'));
-const AdminSubServicesPage   = lazy(() => import('../pages/Admin/SubServicesManager'));
-const AdminSupportPlansPage  = lazy(() => import('../pages/Admin/SupportPlansManager'));
-const AdminStatsPage         = lazy(() => import('../pages/Admin/StatsManager'));
-const AdminAuditLogsPage     = lazy(() => import('../pages/Admin/AuditLogsViewer'));
-const AdminUsersPage         = lazy(() => import('../pages/Admin/UserManager'));
+const AdminLoginPage = lazy(() => import('../pages/Admin/Login'));
+const AdminDashboardPage = lazy(() => import('../pages/Admin/Dashboard'));
+const AdminServicesPage = lazy(() => import('../pages/Admin/ServicesManager'));
+const AdminSubServicesPage = lazy(() => import('../pages/Admin/SubServicesManager'));
+const AdminSupportPlansPage = lazy(() => import('../pages/Admin/SupportPlansManager'));
+const AdminStatsPage = lazy(() => import('../pages/Admin/StatsManager'));
+const AdminAuditLogsPage = lazy(() => import('../pages/Admin/AuditLogsViewer'));
+const AdminUsersPage = lazy(() => import('../pages/Admin/UserManager'));
 
 function PageLoader() {
   return (
@@ -47,13 +47,14 @@ const router = createBrowserRouter([
     path: '/',
     element: <MainLayout />,
     children: [
-      { index: true,            element: withSuspense(HomePage) },
-      { path: 'about',          element: withSuspense(AboutPage) },
-      { path: 'services',       element: withSuspense(ServicesPage) },
+      { index: true, element: withSuspense(HomePage) },
+      { path: 'about', element: withSuspense(AboutPage) },
+      { path: 'services', element: withSuspense(ServicesPage) },
       { path: 'it-infrastructure', element: withSuspense(ITInfraPage) },
-      { path: 'clients',        element: withSuspense(ClientsPage) },
-      { path: 'contact',        element: withSuspense(ContactPage) },
-      { path: '*',              element: withSuspense(NotFoundPage) },
+      { path: 'it-infrastructure/:slug', element: withSuspense(ITInfraPage) },
+      { path: 'clients', element: withSuspense(ClientsPage) },
+      { path: 'contact', element: withSuspense(ContactPage) },
+      { path: '*', element: withSuspense(NotFoundPage) },
     ],
   },
   {
@@ -73,25 +74,25 @@ const router = createBrowserRouter([
       { path: 'sub-services', element: withSuspense(AdminSubServicesPage) },
       { path: 'support-plans', element: withSuspense(AdminSupportPlansPage) },
       { path: 'stats', element: withSuspense(AdminStatsPage) },
-      { 
-        path: 'audit-logs', 
+      {
+        path: 'audit-logs',
         element: (
           <ProtectedRoute allowedRoles={['super_admin', 'admin']}>
             <Suspense fallback={<PageLoader />}>
               <AdminAuditLogsPage />
             </Suspense>
           </ProtectedRoute>
-        )
+        ),
       },
-      { 
-        path: 'users', 
+      {
+        path: 'users',
         element: (
           <ProtectedRoute allowedRoles={['super_admin']}>
             <Suspense fallback={<PageLoader />}>
               <AdminUsersPage />
             </Suspense>
           </ProtectedRoute>
-        )
+        ),
       },
     ],
   },

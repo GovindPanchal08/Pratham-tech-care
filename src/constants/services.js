@@ -286,7 +286,7 @@ export const SERVICES = [
     ],
     image: s6,
     color: 'brand',
-    path: '/it-infrastructure',
+    path: '/it-infrastructure/infrastructure',
   },
   {
     id: 'networking',
@@ -306,7 +306,7 @@ export const SERVICES = [
     ],
     image: s4,
     color: 'cyan',
-    path: '/services#networking',
+    path: '/it-infrastructure/networking',
   },
   {
     id: 'hardware',
@@ -326,7 +326,7 @@ export const SERVICES = [
     ],
     image: s1,
     color: 'blue',
-    path: '/services#hardware',
+    path: '/it-infrastructure/hardware',
   },
   {
     id: 'security',
@@ -346,7 +346,7 @@ export const SERVICES = [
     ],
     image: s3,
     color: 'red',
-    path: '/services#security',
+    path: '/it-infrastructure/security',
   },
   {
     id: 'licensing',
@@ -366,7 +366,7 @@ export const SERVICES = [
     ],
     image: s2,
     color: 'sky',
-    path: '/services#licensing',
+    path: '/it-infrastructure/licensing',
   },
   {
     id: 'support',
@@ -384,9 +384,9 @@ export const SERVICES = [
       'Performance optimization',
       'Annual Maintenance Contracts (AMC)',
     ],
-    image: s6,
+    image: s5,
     color: 'violet',
-    path: '/services#support',
+    path: '/it-infrastructure/support',
   },
 ];
 
