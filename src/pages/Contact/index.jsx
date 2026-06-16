@@ -122,6 +122,7 @@ function ContactForm() {
       setStatus('success');
       reset();
     } catch (err) {
+      console.log(err);
       setStatus('error');
       setServerError(
         err?.response?.data?.message ||

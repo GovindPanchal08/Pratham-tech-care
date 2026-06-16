@@ -6,12 +6,12 @@ export const NAV_LINKS = [
     label: 'Services',
     path: '/services',
     children: [
-      { label: 'IT Infrastructure', path: '/it-infrastructure' },
-      { label: 'Networking Solutions', path: '/services#networking' },
-      { label: 'IT Hardware Solutions & Support', path: '/it-infrastructure#servers' },
-      { label: 'Surveillance & Access Control Solutions', path: '/services#security' },
-      { label: 'Software Licensing', path: '/services#cloud' },
-      { label: 'Technical Support & AMC Services', path: '/services#support' },
+      { label: 'IT Infrastructure', path: '/it-infrastructure/infrastructure' },
+      { label: 'Networking Solutions', path: '/it-infrastructure/networking' },
+      { label: 'IT Hardware Solutions & Support', path: '/it-infrastructure/hardware' },
+      { label: 'Surveillance & Access Control Solutions', path: '/it-infrastructure/security' },
+      { label: 'Software Licensing', path: '/it-infrastructure/licensing' },
+      { label: 'Technical Support & AMC Services', path: '/it-infrastructure/support' },
     ],
   },
   { label: 'Clients', path: '/clients' },
@@ -20,12 +20,12 @@ export const NAV_LINKS = [
 
 export const FOOTER_LINKS = {
   services: [
-    { label: 'IT Infrastructure', path: '/it-infrastructure' },
-    { label: 'Networking Solutions', path: '/services#networking' },
-    { label: 'IT Hardware Solutions & Support', path: '/it-infrastructure#servers' },
-    { label: 'Surveillance & Access Control Solutions', path: '/services#security' },
-    { label: 'Software Licensing', path: '/services#cloud' },
-    { label: 'Technical Support & AMC Services', path: '/services#support' },
+    { label: 'IT Infrastructure', path: '/it-infrastructure/infrastructure' },
+    { label: 'Networking Solutions', path: '/it-infrastructure/networking' },
+    { label: 'IT Hardware Solutions & Support', path: '/it-infrastructure/hardware' },
+    { label: 'Surveillance & Access Control Solutions', path: '/it-infrastructure/security' },
+    { label: 'Software Licensing', path: '/it-infrastructure/licensing' },
+    { label: 'Technical Support & AMC Services', path: '/it-infrastructure/support' },
   ],
   company: [
     { label: 'Home', path: '/' },

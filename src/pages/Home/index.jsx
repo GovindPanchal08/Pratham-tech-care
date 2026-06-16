@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
-import {  ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import * as LucideIcons from 'lucide-react';
 import SEOHead from '../../components/common/SEOHead';
 import SectionHeader from '../../components/common/SectionHeader';
@@ -138,7 +138,6 @@ function Hero() {
           </div>
 
           {/* Right Column: Hero Image */}
-          
         </motion.div>
       </div>
     </section>
@@ -205,7 +204,7 @@ function WhyUs() {
   const shouldReduce = useReducedMotion();
 
   const chunks = [
-    'Led by professionals with over a decade of industry experience.',
+    'Led by professional with over a decade of industry experience.',
     'We combine practical expertise and a customer-first approach to deliver reliable technology solutions.',
     'From day-to-day technical support to complete IT infrastructure projects, we help businesses operate smoothly, securely, and efficiently.',
   ];
@@ -263,7 +262,7 @@ function WhyUs() {
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <p
-                  className={`leading-relaxed text-text-primary ${i === 0 ? 'text-xl lg:text-3xl font-semibold' : 'text-base lg:text-lg text-text-secondary'}`}
+                  className={`leading-relaxed text-text-primary text-base lg:text-lg text-text-secondary`}
                 >
                   {chunk}
                 </p>
@@ -392,7 +391,7 @@ function TechExpertise() {
                 whileHover="hover"
                 initial="rest"
                 animate="rest"
-                className="group relative"
+                className="group relative "
               >
                 {/* number node */}
                 <motion.div
@@ -437,7 +436,7 @@ function TechExpertise() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-2 -mx-4 px-4 scrollbar-hide"
+            className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-2 -mx-4 px-4 scrollbar-hide ml-[0.3px]"
           >
             {PROCESS.map((step, i) => (
               <motion.div
@@ -456,7 +455,7 @@ function TechExpertise() {
                 }
                 whileTap={shouldReduce ? {} : { scale: 0.97 }}
                 transition={{ duration: 0.15 }}
-                className="snap-start shrink-0 w-[78%] sm:w-[45%] bg-bg border border-border rounded-2xl p-5 active:border-accent/40 transition-colors duration-200"
+                className="snap-start  shrink-0 w-[78%] sm:w-[45%] bg-bg border border-border rounded-2xl p-5 active:border-accent/40 transition-colors duration-200"
               >
                 <div className="flex items-center justify-between mb-4">
                   <motion.div
