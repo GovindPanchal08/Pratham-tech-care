@@ -1,46 +1,35 @@
-import axios from 'axios';
-
-const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || '/api',
-  timeout: 10000,
-  headers: { 'Content-Type': 'application/json' },
-});
+const ENDPOINT = 'https://api.web3forms.com/submit';
+const KEY = import.meta.env.VITE_WEB3FORMS_KEY;
 
 export async function submitContactForm(data) {
-  if (!ACCESS_KEY) {
+  if (!KEY) {
     throw new Error(
       'Web3Forms API key is not configured. Please set VITE_WEB3FORMS_KEY in your .env file.'
     );
   }
 
   try {
-    // Prepare form data for Web3Forms
-    const formData = new FormData();
-    formData.append('access_key', ACCESS_KEY);
-    formData.append('name', data.name);
-    formData.append('company', data.company);
-    formData.append('email', data.email);
-    formData.append('phone', data.phone);
-    formData.append('service', data.service);
-    formData.append('message', data.message);
+    const payload = new FormData();
+    payload.append('access_key', KEY);
+    payload.append('name', data.name);
+    payload.append('company', data.company);
+    payload.append('email', data.email);
+    payload.append('phone', data.phone);
+    payload.append('service', data.service);
+    payload.append('message', data.message);
+    payload.append('subject', `New enquiry from ${data.name} — Pratham Tech Care`);
+    payload.append('from_name', 'Pratham Tech Care Website');
 
-    // Optional: Add subject and other metadata
-    formData.append('subject', `New Contact Form Submission from ${data.name}`);
-    formData.append('from_name', 'Pratham Tech Care - Contact Form');
+    const res = await fetch(ENDPOINT, { method: 'POST', body: payload });
 
-    const response = await fetch(WEB3FORMS_API_ENDPOINT, {
-      method: 'POST',
-      body: formData,
-    });
-
-    if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
+    if (!res.ok) {
+      throw new Error(`Server error: ${res.status}`);
     }
 
-    const result = await response.json();
+    const json = await res.json();
 
-    if (!result.success) {
-      throw new Error(result.message || 'Failed to submit form');
+    if (!json.success) {
+      throw new Error(json.message || 'Submission failed');
     }
 
     return {
