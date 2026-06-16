@@ -1,7 +1,9 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Palette, X } from 'lucide-react';
+import { FaWhatsapp } from 'react-icons/fa';
 import { useTheme } from '../../context/ThemeContext';
+import { SITE_CONFIG } from '../../constants/siteConfig';
 
 export default function ThemeSwitcher() {
   const [isOpen, setIsOpen] = useState(false);
@@ -29,6 +31,17 @@ export default function ThemeSwitcher() {
 
   return (
     <div className="fixed bottom-6 right-6 z-50" ref={switcherRef}>
+      <div className="flex flex-col items-end gap-3 mb-3">
+        <a
+          href={`https://wa.me/${SITE_CONFIG.phone.replace(/[^0-9]/g, '')}`}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center justify-center w-12 h-12 rounded-full shadow-lg bg-emerald-500 text-white hover:bg-emerald-600 transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
+          aria-label="Chat on WhatsApp"
+        >
+          <FaWhatsapp size={20} />
+        </a>
+      </div>
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="flex items-center justify-center w-12 h-12 rounded-full shadow-lg bg-accent text-white hover:opacity-90 transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"

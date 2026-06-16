@@ -17,13 +17,15 @@ import PageHero from '../../components/common/PageHero';
 import { FormField, TextInput, TextArea, SelectInput } from '../../components/forms/FormComponents';
 import { SEO } from '../../constants/seo';
 import { CONTACT_INFO, SERVICE_OPTIONS, FORM_FIELDS } from '../../constants/contact';
-import { submitContactForm } from '../../services/storage';
+import { submitContactForm } from '../../services/contactService';
+import { FaLinkedin } from 'react-icons/fa';
 
 const iconMap = {
   Phone,
   Mail,
   MapPin,
   Clock,
+  Linkedin: FaLinkedin,
 };
 
 function ContactInfoCard({ item }) {

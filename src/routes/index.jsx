@@ -12,6 +12,8 @@ const ITInfraPage = lazy(() => import('../pages/ITInfrastructure'));
 const ClientsPage = lazy(() => import('../pages/Clients'));
 const ContactPage = lazy(() => import('../pages/Contact'));
 const NotFoundPage = lazy(() => import('../pages/NotFound'));
+const PrivacyPolicyPage = lazy(() => import('../pages/PrivacyPolicy'));
+const TermsOfServicePage = lazy(() => import('../pages/TermsOfService'));
 
 // Admin pages
 const AdminLoginPage = lazy(() => import('../pages/Admin/Login'));
@@ -54,6 +56,8 @@ const router = createBrowserRouter([
       { path: 'it-infrastructure/:slug', element: withSuspense(ITInfraPage) },
       { path: 'clients', element: withSuspense(ClientsPage) },
       { path: 'contact', element: withSuspense(ContactPage) },
+      { path: 'privacy', element: withSuspense(PrivacyPolicyPage) },
+      { path: 'terms', element: withSuspense(TermsOfServicePage) },
       { path: '*', element: withSuspense(NotFoundPage) },
     ],
   },

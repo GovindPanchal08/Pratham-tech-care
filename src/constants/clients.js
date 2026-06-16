@@ -2,35 +2,65 @@ export const CLIENTS = [
   // 01 — Manufacturing & Industrial
   {
     id: 1,
-    name: 'Kristron Controls & Systems',
+    name: 'Kristron Controls & Systems Pvt. Ltd.',
     industry: 'Manufacturing & Industrial',
     abbr: 'KCS',
   },
   { id: 2, name: 'M R Fabrications', industry: 'Manufacturing & Industrial', abbr: 'MRF' },
-  { id: 3, name: 'Raina Industries', industry: 'Manufacturing & Industrial', abbr: 'RI' },
-  { id: 4, name: 'Stacklift Equipment', industry: 'Manufacturing & Industrial', abbr: 'SE' },
-  { id: 5, name: 'Total Tools & Equipment', industry: 'Manufacturing & Industrial', abbr: 'TTE' },
+  { id: 3, name: 'Raina Industries Pvt. Ltd.', industry: 'Manufacturing & Industrial', abbr: 'RI' },
+  {
+    id: 4,
+    name: 'Stacklift Equipment Pvt. Ltd.',
+    industry: 'Manufacturing & Industrial',
+    abbr: 'SE',
+  },
+  {
+    id: 5,
+    name: 'Total Tools and Equipments Pvt. Ltd.',
+    industry: 'Manufacturing & Industrial',
+    abbr: 'TTE',
+  },
   { id: 25, name: 'Asif Engineering', industry: 'Manufacturing & Industrial', abbr: 'AE' },
 
   // 02 — Technology & IT Services
-  { id: 6, name: 'Sahyadri Tech India', industry: 'Technology & IT Services', abbr: 'STI' },
-  { id: 7, name: 'Proteus Technologies', industry: 'Technology & IT Services', abbr: 'PT' },
+  {
+    id: 6,
+    name: 'Sahyadri Tech India Pvt. Ltd.',
+    industry: 'Technology & IT Services',
+    abbr: 'STI',
+  },
+  {
+    id: 7,
+    name: 'Proteus Technologies Pvt. Ltd.',
+    industry: 'Technology & IT Services',
+    abbr: 'PT',
+  },
   {
     id: 8,
-    name: 'ActivePay Management Services',
+    name: 'ActivePay Management Services Pvt. Ltd.',
     industry: 'Technology & IT Services',
     abbr: 'APM',
   },
 
   // 03 — Healthcare & Pharmaceuticals
-  { id: 9, name: 'Otto Bock Healthcare', industry: 'Healthcare & Pharmaceuticals', abbr: 'OBH' },
+  {
+    id: 9,
+    name: 'Otto Bock Healthcare India Pvt. Ltd.',
+    industry: 'Healthcare & Pharmaceuticals',
+    abbr: 'OBH',
+  },
   {
     id: 10,
-    name: 'Orthosquare Multispeciality Dental',
+    name: 'Orthosquare Multispeciality Dental Pvt. Ltd.',
     industry: 'Healthcare & Pharmaceuticals',
     abbr: 'OMD',
   },
-  { id: 11, name: 'Naxpar Health Concepts', industry: 'Healthcare & Pharmaceuticals', abbr: 'NHC' },
+  {
+    id: 11,
+    name: 'Naxpar Health Concepts Pvt. Ltd.',
+    industry: 'Healthcare & Pharmaceuticals',
+    abbr: 'NHC',
+  },
   {
     id: 12,
     name: 'Aplus Blackberry Pharmaceutical',
@@ -41,17 +71,22 @@ export const CLIENTS = [
   // 04 — Banking, Finance & Fintech
   {
     id: 13,
-    name: 'Receivable Exchange of India',
+    name: 'Receivable Exchange of India Limited',
     industry: 'Banking, Finance & Fintech',
     abbr: 'RXIL',
   },
-  { id: 14, name: 'Spire Venture', industry: 'Banking, Finance & Fintech', abbr: 'SV' },
+  { id: 14, name: 'Spire Venture LLP', industry: 'Banking, Finance & Fintech', abbr: 'SV' },
 
   // 05 — Engineering, Energy & Utilities
-  { id: 15, name: 'Wärtsilä Voyage', industry: 'Engineering, Energy & Utilities', abbr: 'WV' },
+  {
+    id: 15,
+    name: 'Wärtsilä Voyage Limited',
+    industry: 'Engineering, Energy & Utilities',
+    abbr: 'WV',
+  },
   {
     id: 16,
-    name: 'Marine Electricals India',
+    name: 'Marine Electricals India Limited',
     industry: 'Engineering, Energy & Utilities',
     abbr: 'MEI',
   },
@@ -60,7 +95,7 @@ export const CLIENTS = [
   // 06 — Logistics & Supply Chain
   {
     id: 17,
-    name: 'Celcius Logistics Solutions',
+    name: 'Celsius Logistics Solutions Pvt. Ltd.',
     industry: 'Logistics & Supply Chain',
     abbr: 'CLS',
   },
@@ -83,7 +118,15 @@ export const CLIENTS = [
     abbr: 'GTAP',
   },
   { id: 22, name: 'CATKing', industry: 'Business Services & Consulting', abbr: 'CK' },
-  { id: 23, name: 'CITOC Ventures', industry: 'Business Services & Consulting', abbr: 'CV' },
+  {
+    id: 23,
+    name: 'CITOC Ventures Pvt. Ltd.',
+    industry: 'Business Services & Consulting',
+    abbr: 'CV',
+  },
+
+  // 09 — Fashion & Retail
+  { id: 26, name: 'VB Fashions', industry: 'Fashion & Retail', abbr: 'VBF' },
 ];
 
 /**

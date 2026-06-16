@@ -1,5 +1,10 @@
-const WEB3FORMS_API_ENDPOINT = 'https://api.web3forms.com/submit';
-const ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_KEY; // Set this in your .env file
+import axios from 'axios';
+
+const api = axios.create({
+  baseURL: import.meta.env.VITE_API_URL || '/api',
+  timeout: 10000,
+  headers: { 'Content-Type': 'application/json' },
+});
 
 export async function submitContactForm(data) {
   if (!ACCESS_KEY) {

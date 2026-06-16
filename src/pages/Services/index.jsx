@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import * as LucideIcons from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
-import { supabase, isSupabaseConfigured } from '../../services/supabase';
+import { supabase, isSupabaseConfigured } from '../../lib/supabase';
 
 import SEOHead from '../../components/common/SEOHead';
 import PageHero from '../../components/common/PageHero';
@@ -45,7 +45,7 @@ export default function ServicesPage() {
       <SEOHead {...SEO.services} />
       <PageHero
         tag="Our Services"
-        title="End-to-End IT Services for business or enterprises"
+        title="End-to-End IT Services for business & enterprises"
         subtitle="Comprehensive IT solutions spanning infrastructure, security, cloud, and managed services — all from a single, trusted partner."
         breadcrumbs={[{ label: 'Services' }]}
       />
@@ -190,3 +190,6 @@ export default function ServicesPage() {
     </>
   );
 }
+
+
+// git check-ignore -v src/services/contactService.js

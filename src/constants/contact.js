@@ -16,6 +16,12 @@ export const CONTACT_INFO = [
     href: `mailto:${SITE_CONFIG.email}`,
   },
   {
+  icon:"Linkedin",
+  label:"LinkedIn",
+  value: "Follow Us",
+  href: SITE_CONFIG.social.linkedin,
+  },
+  {
     icon: 'MapPin',
     label: 'Visit Us',
     value: SITE_CONFIG.address.line1,

@@ -1,18 +1,18 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { Cpu, Phone, Menu, X, ChevronDown } from 'lucide-react';
+import {  Phone, Menu, X, ChevronDown } from 'lucide-react';
 import { NAV_LINKS } from '../../constants/navigation';
 import { SITE_CONFIG } from '../../constants/siteConfig';
-import logo from '../../assets/l.png';
+import logo from'../../assets/l.png';
 
 function Logo() {
   return (
-    <Link to="/" className="flex items-center shrink-0 w-48" aria-label={SITE_CONFIG.name}>
+    <Link to="/" className="flex items-center shrink-0" aria-label={SITE_CONFIG.name}>
       <img
         src={logo}
         alt="Pratham Tech Care"
-        className="h-20 sm:h-28 w-auto object-contain mt-3 "
+        className="h-28 sm:h-30 w-auto object-cover mt-3 "
       />
     </Link>
   );

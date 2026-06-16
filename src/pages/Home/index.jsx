@@ -1,11 +1,10 @@
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Home as HomeIcon, ArrowRight } from 'lucide-react';
+import {  ArrowRight } from 'lucide-react';
 import * as LucideIcons from 'lucide-react';
 import SEOHead from '../../components/common/SEOHead';
 import SectionHeader from '../../components/common/SectionHeader';
 import CTABanner from '../../components/sections/CTABanner';
-import heroImg from '../../assets/IT.png';
 import { SEO } from '../../constants/seo';
 import { SERVICES } from '../../constants/services';
 import { CLIENTS, INDUSTRIES } from '../../constants/clients';
@@ -116,7 +115,7 @@ function Hero() {
                   10+
                 </div>
                 <div className="text-[10px] sm:text-xs font-semibold text-text-secondary mt-1">
-                  Years of Experience``
+                  years of exp director
                 </div>
               </div>
               <div>
@@ -139,28 +138,7 @@ function Hero() {
           </div>
 
           {/* Right Column: Hero Image */}
-          <motion.div variants={itemVariants} className="lg:col-span-5 relative w-full">
-            <div className="relative rounded-3xl overflow-hidden aspect-[4/3] sm:aspect-[1.4/1] lg:aspect-[1.15/1] border border-border shadow-sm group/hero-img">
-              <img
-                src={heroImg}
-                alt="Finding the right talent"
-                onError={(e) => {
-                  e.target.onerror = null;
-                  e.target.src =
-                    'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=1000&auto=format&fit=crop&q=80';
-                }}
-                className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover/hero-img:scale-103"
-              />
-              {/* Pinterest-style Link Indicator in Bottom-Right
-              <Link
-                to="/contact"
-                title="Get in Touch"
-                className="absolute bottom-4 right-4 w-10 h-10 rounded-full bg-white text-slate-900 flex items-center justify-center shadow-lg transition-all duration-200 hover:scale-110 cursor-pointer z-10 hover:bg-slate-50 border border-slate-100"
-              >
-                <ArrowUpRight className="rotate-180 text-slate-900" size={18} strokeWidth={2.5} />
-              </Link> */}
-            </div>
-          </motion.div>
+          
         </motion.div>
       </div>
     </section>
@@ -484,11 +462,9 @@ function TechExpertise() {
                   <motion.div
                     whileTap={shouldReduce ? {} : { rotate: -6 }}
                     transition={{ duration: 0.2 }}
-                    className="w-11 h-11 rounded-xl bg-secondary/10 flex items-center justify-center"
+                    className="w-11 h-11 rounded-xl bg-accent-subtle flex items-center justify-center"
                   >
-                    <span className="font-headings font-bold text-sm text-secondary">
-                      {step.step}
-                    </span>
+                    <span className="font-headings font-bold text-sm text-accent">{step.step}</span>
                   </motion.div>
                   <span className="text-[10px] font-semibold tracking-widest text-text-tertiary">
                     {String(i + 1).padStart(2, '0')} / {String(PROCESS.length).padStart(2, '0')}
@@ -583,30 +559,30 @@ function ClientLogos() {
     </section>
   );
 
-  return (
-    <section className="relative section-padding-sm bg-bg border-t border-border overflow-hidden">
-      <div className="container-xl">
-        <div className="flex items-center gap-2.5 mb-6 sm:mb-8">
-          <span className="w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
-          <p className="text-[10px] sm:text-[11px] font-semibold tracking-widest uppercase text-text-secondary">
-            Trusted by 200+ companies across India
-          </p>
-        </div>
+  // return (
+  //   <section className="relative section-padding-sm bg-bg border-t border-border overflow-hidden">
+  //     <div className="container-xl">
+  //       <div className="flex items-center gap-2.5 mb-6 sm:mb-8">
+  //         <span className="w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
+  //         <p className="text-[10px] sm:text-[11px] font-semibold tracking-widest uppercase text-text-secondary">
+  //           Trusted by 200+ companies across India
+  //         </p>
+  //       </div>
 
-        {/* on mobile show only 1 row, both rows on sm+ */}
-        <div className="flex flex-col gap-2 sm:gap-3">
-          <MarqueeRow items={row1} direction={1} />
-          <div className="hidden sm:block">
-            <MarqueeRow items={row2} direction={-1} />
-          </div>
-        </div>
-      </div>
+  //       {/* on mobile show only 1 row, both rows on sm+ */}
+  //       <div className="flex flex-col gap-2 sm:gap-3">
+  //         <MarqueeRow items={row1} direction={1} />
+  //         <div className="hidden sm:block">
+  //           <MarqueeRow items={row2} direction={-1} />
+  //         </div>
+  //       </div>
+  //     </div>
 
-      {/* narrower fade on mobile, wider on desktop */}
-      <div className="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-24 bg-gradient-to-r from-bg to-transparent" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-24 bg-gradient-to-l from-bg to-transparent" />
-    </section>
-  );
+  //     {/* narrower fade on mobile, wider on desktop */}
+  //     <div className="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-24 bg-gradient-to-r from-bg to-transparent" />
+  //     <div className="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-24 bg-gradient-to-l from-bg to-transparent" />
+  //   </section>
+  // );
 }
 
 export default function HomePage() {

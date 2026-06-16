@@ -9,7 +9,7 @@ export const SITE_CONFIG = {
   phone: '+91 70218 71288',
   // phone2: '+91 98765 43211',
   address: {
-    line1: 'Shop No-01, B Wing, Saidham Building, Saibaba Rd, Jawaharnagar, Khar East',
+    line1: 'Shop No-01, B Wing Om saidham Building, Saibaba Rd, Jawahar nagar, Khar East',
     line2: 'Mumbai, Maharashtra 400055',
     city: 'Mumbai',
     state: 'Maharashtra',
@@ -17,12 +17,12 @@ export const SITE_CONFIG = {
     pin: '400055',
   },
   social: {
-    linkedin: 'https://linkedin.com/company/prathamtechcare',
+    linkedin: 'https://www.linkedin.com/company/prathamtechcare/',
     twitter: 'https://twitter.com/prathamtechcare',
     facebook: 'https://facebook.com/prathamtechcare',
     youtube: 'https://youtube.com/@prathamtechcare',
   },
-  founded: '2010',
+  founded: '2026',
   employees: '10+',
   projects: '75+',
   clients: '25+',

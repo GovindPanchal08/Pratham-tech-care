@@ -3,6 +3,10 @@ import { Phone, Mail, MapPin } from 'lucide-react';
 import { SITE_CONFIG } from '../../constants/siteConfig';
 import { FOOTER_LINKS } from '../../constants/navigation';
 import logo from '../../assets/l.png';
+import { LiaLinkedin } from 'react-icons/lia';
+import { GrLinkedinOption } from 'react-icons/gr';
+import { BsLinkedin } from 'react-icons/bs';
+import { FaLinkedin } from 'react-icons/fa';
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -18,7 +22,7 @@ export default function Footer() {
               <img
                 src={logo}
                 alt="Pratham Tech Care"
-                className="h-16 md:h-20 lg:h-25 w-auto object-contain"
+                className="h-30 md:h-32 lg:h-32 w-auto object-contain"
               />
             </Link>
             <p className="text-sm leading-relaxed mb-6 text-text-secondary/80">
@@ -81,6 +85,17 @@ export default function Footer() {
                 >
                   <Mail size={16} strokeWidth={1.5} className="mt-0.5 text-accent shrink-0" />
                   <span>{SITE_CONFIG.email}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={SITE_CONFIG?.social?.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start cursor-pointer gap-2.5 text-sm text-text-secondary hover:text-accent transition-colors duration-200"
+                >
+                  <FaLinkedin size={16} strokeWidth={1.5} className="mt-0.5 text-accent shrink-0" />
+                  <span>{`Connect with us on LinkedIn`}</span>
                 </a>
               </li>
               <li>

@@ -32,33 +32,6 @@ const VALUES = [
   },
 ];
 
-const TEAM = [
-  {
-    name: 'Amit Pratham',
-    title: 'Founder & CEO',
-    initials: 'AP',
-    exp: '20+ years in enterprise IT',
-  },
-  {
-    name: 'Kavita Rajani',
-    title: 'CTO',
-    initials: 'KR',
-    exp: 'Cisco & VMware Certified Architect',
-  },
-  {
-    name: 'Rohit Salvi',
-    title: 'Head of Security',
-    initials: 'RS',
-    exp: 'CISSP, CEH, ISO 27001 Lead',
-  },
-  {
-    name: 'Deepa Nair',
-    title: 'Director of Operations',
-    initials: 'DN',
-    exp: 'ITIL Expert, PMP Certified',
-  },
-];
-
 const iconMap = {
   Shield,
   Award,
@@ -122,8 +95,8 @@ export default function AboutPage() {
               </div>
 
               <h2 className="font-headings text-3xl lg:text-4xl font-bold text-text-primary leading-tight mb-6">
-                12 Years of Enterprise <br className="hidden lg:block" />
-                <span className="text-accent">IT Excellence.</span>
+                Delivering Modern <br className="hidden lg:block" />
+                <span className="text-accent">IT Solutions & Support.</span>
               </h2>
 
               <div className="space-y-4">
@@ -335,8 +308,13 @@ export default function AboutPage() {
             className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"
           >
             {VALUES.map((v) => (
-              <motion.div key={v.title} variants={itemVariants} className="card p-6">
-                <div className="w-10 h-10 rounded-md bg-accent-subtle text-accent flex items-center justify-center mb-4">
+              <motion.div
+                key={v.title}
+                whileHover={{ y: -3, transition: { duration: 0.18 } }}
+                variants={itemVariants}
+                className="card p-6  hover:border-accent/30 transition-colors duration-200"
+              >
+                <div className="w-10 h-10 rounded-md bg-accent-subtle  text-accent flex items-center justify-center mb-4">
                   <DynamicIcon name={v.icon} />
                 </div>
                 <h3 className="font-headings font-semibold text-text-primary text-sm mb-2">

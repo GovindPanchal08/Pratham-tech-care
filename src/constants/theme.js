@@ -90,5 +90,5 @@ export const STATS = [
   { value: '75+', label: 'Projects Delivered' },
   { value: '25+', label: 'Enterprise Clients' },
   { value: '99.9%', label: 'Average Uptime SLA' },
-  { value: '10+', label: 'Years of Experience' },
+  { value: '10+', label: 'Years of Leadership Experience' },
 ];
