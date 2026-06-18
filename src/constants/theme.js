@@ -38,9 +38,14 @@ export const THEME = {
 export const WHY_CHOOSE_US = [
   {
     icon: 'Award',
-    title: '10+ Years of Excellence',
+    title: 'Founded on 10+ Years of Expertise',
     description:
-      'Over a decade delivering enterprise IT solutions with a track record that speaks for itself — 25+ satisfied clients and 75+ successful projects.',
+      'Pratham Techcare is a newly established company backed by the 10+ years of industry expertise of its founder, delivering reliable and professional IT solutions.',
+  },
+  {
+    icon: 'Users',
+    title: 'Customer-Centric Approach',
+    description: 'We prioritize client needs and deliver solutions tailored to business goals.',
   },
   {
     icon: 'Clock',
@@ -48,12 +53,7 @@ export const WHY_CHOOSE_US = [
     description:
       'We prioritize rapid response and minimal downtime, ensuring your business stays operational. Our team identifies and resolves issues before they escalate.',
   },
-  {
-    icon: 'Users',
-    title: 'Experienced Team',
-    description:
-      'Our team holds certifications from Cisco, Microsoft, VMware, AWS, and other industry leaders — ensuring best-practice implementations.',
-  },
+
   {
     icon: 'Shield',
     title: 'Security-First Approach',

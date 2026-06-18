@@ -67,14 +67,13 @@ function Hero() {
           animate="visible"
           className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center"
         >
-          {/* Left Column: Content */}
           <div className="lg:col-span-7 flex flex-col justify-center text-left">
             {/* Title */}
             <motion.h1
               variants={itemVariants}
               className="font-headings text-3xl sm:text-4xl lg:text-5xl font-extrabold text-text-primary tracking-tight leading-[1.1] mb-6"
             >
-              Empowering Businesses Through Reliable IT Solutions.
+              Empowering Businesses Through <span className='text-accent'>Reliable IT Solutions</span>.
             </motion.h1>
 
             {/* Subtext */}
@@ -100,7 +99,7 @@ function Hero() {
             {/* Stats Row */}
             <motion.div
               variants={itemVariants}
-              className="grid grid-cols-2 sm:grid-cols-4 gap-2  pt-3 sm:pt-10"
+              className="grid grid-cols-2 sm:grid-cols-4 gap-2  pt-4 sm:pt-10"
             >
               <div>
                 <div className="font-display text-2xl sm:text-3xl font-semibold text-text-primary">
@@ -115,7 +114,7 @@ function Hero() {
                   10+
                 </div>
                 <div className="text-[10px] sm:text-xs font-semibold text-text-secondary mt-1">
-                  years of exp director
+                  Years of Director's Experience
                 </div>
               </div>
               <div>
@@ -136,8 +135,6 @@ function Hero() {
               </div>
             </motion.div>
           </div>
-
-          {/* Right Column: Hero Image */}
         </motion.div>
       </div>
     </section>

@@ -68,7 +68,7 @@ export default function ServicesPage() {
                   }
                   className="relative"
                 >
-                  <div className="grid lg:grid-cols-12 gap-6 lg:gap-2  items-stretch">
+                  <div className="grid lg:grid-cols-12 gap-6 lg:gap-3  items-stretch">
                     {/* Image Block — spans 5 columns */}
                     <div
                       className={`relative lg:col-span-5 h-64 lg:h-[440px] rounded-2xl overflow-hidden z-0 ${

@@ -36,10 +36,10 @@ export default function ThemeSwitcher() {
           href={`https://wa.me/${SITE_CONFIG.phone.replace(/[^0-9]/g, '')}`}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center justify-center w-12 h-12 rounded-full shadow-lg bg-emerald-500 text-white hover:bg-emerald-600 transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
+          className="inline-flex items-center  justify-center w-12 h-12 rounded-full shadow-lg bg-accent text-white hover:bg-emerald-600 transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
           aria-label="Chat on WhatsApp"
         >
-          <FaWhatsapp size={20} />
+          <FaWhatsapp size={20}  backgroundColor='4 120 87'/>
         </a>
       </div>
       <button
