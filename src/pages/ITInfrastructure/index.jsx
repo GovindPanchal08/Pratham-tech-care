@@ -129,7 +129,7 @@ export default function ServiceDetailPage() {
       </section>
 
       <CTABanner
-        title={`Need a custom ${service.title.toLowerCase()} solution?`}
+        title={`Need a custom ${service.title.toLowerCase()}?`}
         subtitle="Our specialists work with you to design a solution that fits your exact requirements and budget."
         primaryLabel="Schedule a Discovery Call"
         secondaryLabel="View All Services"

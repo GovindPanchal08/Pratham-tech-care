@@ -186,10 +186,9 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <CTABanner />
+      <CTABanner isService={true} />
     </>
   );
 }
-
 
 // git check-ignore -v src/services/contactService.js

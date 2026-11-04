@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useForm } from 'react-hook-form';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import {
   Phone,
   Mail,
@@ -11,6 +11,8 @@ import {
   Loader2,
   SendHorizontal,
   ArrowUpRight,
+  AlertCircle,
+  X,
 } from 'lucide-react';
 import SEOHead from '../../components/common/SEOHead';
 import PageHero from '../../components/common/PageHero';
@@ -78,28 +80,132 @@ function ContactInfoCard({ item }) {
 
   return <div className="flex bg-bg-subtle border border-border rounded-2xl p-5">{inner}</div>;
 }
-function SuccessState({ onReset }) {
+// function SuccessState({ onReset }) {
+//   return (
+//     <motion.div
+//       initial={{ opacity: 0, scale: 0.96 }}
+//       animate={{ opacity: 1, scale: 1 }}
+//       className="flex flex-col items-center justify-center text-center py-16 px-8 bg-bg"
+//     >
+//       <div className="w-16 h-16 rounded-full bg-emerald-100 flex items-center justify-center mb-5">
+//         <CheckCircle size={32} className="text-emerald-600" strokeWidth={1.5} />
+//       </div>
+//       <h3 className="font-headings text-xl font-bold text-text-primary mb-2">Message Received!</h3>
+//       <p className="text-text-secondary text-sm max-w-sm mb-6">
+//         Thank you for reaching out. One of our consultants will contact you within 24 business
+//         hours.
+//       </p>
+//       <button onClick={onReset} className="btn-secondary text-sm">
+//         Send Another Message
+//       </button>
+//     </motion.div>
+//   );
+// }
+
+const EASE = [0.22, 1, 0.36, 1];
+
+function AnimatedTick({ reduce }) {
+  const draw = (delay, duration) => ({
+    hidden: { pathLength: reduce ? 1 : 0, opacity: reduce ? 1 : 0 },
+    visible: {
+      pathLength: 1,
+      opacity: 1,
+      transition: {
+        pathLength: { delay, duration: reduce ? 0 : duration, ease: EASE },
+        opacity: { delay, duration: 0.01 },
+      },
+    },
+  });
+
   return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.96 }}
-      animate={{ opacity: 1, scale: 1 }}
-      className="flex flex-col items-center justify-center text-center py-16 px-8 bg-bg"
-    >
-      <div className="w-16 h-16 rounded-full bg-emerald-100 flex items-center justify-center mb-5">
-        <CheckCircle size={32} className="text-emerald-600" strokeWidth={1.5} />
-      </div>
-      <h3 className="font-headings text-xl font-bold text-text-primary mb-2">Message Received!</h3>
-      <p className="text-text-secondary text-sm max-w-sm mb-6">
-        Thank you for reaching out. One of our consultants will contact you within 24 business
-        hours.
-      </p>
-      <button onClick={onReset} className="btn-secondary text-sm">
-        Send Another Message
-      </button>
-    </motion.div>
+    <div className="relative mb-6 flex h-24 w-24 items-center justify-center">
+      <motion.span
+        aria-hidden="true"
+        className="absolute inset-2 rounded-full bg-emerald-50"
+        initial={{ scale: reduce ? 1 : 0.6, opacity: reduce ? 1 : 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ duration: 0.4, ease: EASE }}
+      />
+      <motion.svg
+        aria-hidden="true"
+        viewBox="0 0 52 52"
+        className="relative h-20 w-20"
+        initial="hidden"
+        animate="visible"
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <motion.circle
+          cx="26"
+          cy="26"
+          r="23"
+          strokeWidth="2.5"
+          className="text-emerald-500"
+          variants={draw(0.1, 0.6)}
+          style={{ rotate: -90, transformOrigin: '50% 50%' }}
+        />
+        <motion.path
+          d="M15 27.5 L23 35 L37.5 19"
+          strokeWidth="3.5"
+          className="text-emerald-600"
+          variants={draw(0.55, 0.4)}
+        />
+      </motion.svg>
+    </div>
   );
 }
+function SuccessState({ onReset }) {
+  const reduce = useReducedMotion();
+  const headingRef = useRef(null);
 
+  useEffect(() => {
+    headingRef.current?.focus();
+  }, []);
+
+  const fadeUp = (delay) => ({
+    initial: { opacity: 0, y: reduce ? 0 : 10 },
+    animate: { opacity: 1, y: 0 },
+    transition: { delay: reduce ? 0 : delay, duration: 0.45, ease: EASE },
+  });
+
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      className="flex flex-col items-center justify-center bg-bg px-8 py-16 text-center"
+    >
+      <AnimatedTick reduce={reduce} />
+
+      <motion.h3
+        ref={headingRef}
+        tabIndex={-1}
+        {...fadeUp(0.8)}
+        className="mb-2 font-headings text-2xl font-bold text-text-primary outline-none"
+      >
+        Message sent
+      </motion.h3>
+
+      <motion.p
+        {...fadeUp(0.92)}
+        className="mb-8 max-w-sm text-sm leading-relaxed text-text-secondary"
+      >
+        Thanks for reaching out. One of our consultants will get back to you within 24 business
+        hours.
+      </motion.p>
+
+      <motion.button
+        type="button"
+        onClick={onReset}
+        {...fadeUp(1.05)}
+        className="btn-secondary text-sm"
+      >
+        Send another message
+      </motion.button>
+    </div>
+  );
+}
 function ContactForm() {
   const [status, setStatus] = useState('idle'); // idle | loading | success | error
   const [serverError, setServerError] = useState('');
@@ -136,130 +242,160 @@ function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
-      <div className="grid sm:grid-cols-2 gap-5">
-        <FormField label={FORM_FIELDS.name.label} error={errors.name?.message} required>
-          <TextInput
-            register={register('name', {
-              required: 'Full name is required',
-              minLength: { value: 2, message: 'Name must be at least 2 characters' },
-            })}
-            error={errors.name?.message}
-            placeholder={FORM_FIELDS.name.placeholder}
-            autoComplete="name"
-          />
-        </FormField>
-        <FormField label={FORM_FIELDS.company.label} error={errors.company?.message} required>
-          <TextInput
-            register={register('company', { required: 'Company name is required' })}
-            error={errors.company?.message}
-            placeholder={FORM_FIELDS.company.placeholder}
-            autoComplete="organization"
-          />
-        </FormField>
+    <>
+      <div className="mb-8">
+        <h2 className="font-headings text-xl font-bold text-text-primary mb-1">
+          Send Us a Message
+        </h2>
+        <p className="text-sm text-text-secondary">
+          Fill out the form and a consultant will reach out to you within 24 business hours.
+        </p>
       </div>
+      <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
+        <div className="grid sm:grid-cols-2 gap-5">
+          <FormField label={FORM_FIELDS.name.label} error={errors.name?.message} required>
+            <TextInput
+              register={register('name', {
+                required: 'Full name is required',
+                minLength: { value: 2, message: 'Name must be at least 2 characters' },
+              })}
+              error={errors.name?.message}
+              placeholder={FORM_FIELDS.name.placeholder}
+              autoComplete="name"
+            />
+          </FormField>
+          <FormField label={FORM_FIELDS.company.label} error={errors.company?.message} required>
+            <TextInput
+              register={register('company', { required: 'Company name is required' })}
+              error={errors.company?.message}
+              placeholder={FORM_FIELDS.company.placeholder}
+              autoComplete="organization"
+            />
+          </FormField>
+        </div>
 
-      <div className="grid sm:grid-cols-2 gap-5">
-        <FormField label={FORM_FIELDS.email.label} error={errors.email?.message} required>
-          <TextInput
-            register={register('email', {
-              required: 'Email address is required',
-              pattern: {
-                value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                message: 'Please enter a valid email address',
-              },
-            })}
-            error={errors.email?.message}
-            placeholder={FORM_FIELDS.email.placeholder}
-            type="email"
-            autoComplete="email"
+        <div className="grid sm:grid-cols-2 gap-5">
+          <FormField label={FORM_FIELDS.email.label} error={errors.email?.message} required>
+            <TextInput
+              register={register('email', {
+                required: 'Email address is required',
+                pattern: {
+                  value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
+                  message: 'Please enter a valid email address',
+                },
+              })}
+              error={errors.email?.message}
+              placeholder={FORM_FIELDS.email.placeholder}
+              type="email"
+              autoComplete="email"
+            />
+          </FormField>
+          <FormField label={FORM_FIELDS.phone.label} error={errors.phone?.message}>
+            <TextInput
+              register={register('phone', {
+                pattern: {
+                  value: /^[+\d\s\-()]{7,15}$/,
+                  message: 'Please enter a valid phone number',
+                },
+              })}
+              error={errors.phone?.message}
+              placeholder={FORM_FIELDS.phone.placeholder}
+              type="tel"
+              autoComplete="tel"
+            />
+          </FormField>
+        </div>
+
+        <FormField label={FORM_FIELDS.service.label} error={errors.service?.message} required>
+          <SelectInput
+            register={register('service', { required: 'Please select a service' })}
+            error={errors.service?.message}
+            options={SERVICE_OPTIONS}
+            placeholder={FORM_FIELDS.service.placeholder}
+            value={selectedService}
           />
         </FormField>
-        <FormField label={FORM_FIELDS.phone.label} error={errors.phone?.message}>
-          <TextInput
-            register={register('phone', {
-              pattern: {
-                value: /^[+\d\s\-()]{7,15}$/,
-                message: 'Please enter a valid phone number',
-              },
+
+        <FormField label={FORM_FIELDS.message.label} error={errors.message?.message} required>
+          <TextArea
+            register={register('message', {
+              required: 'Please describe your requirements',
+              minLength: { value: 20, message: 'Please provide at least 20 characters' },
             })}
-            error={errors.phone?.message}
-            placeholder={FORM_FIELDS.phone.placeholder}
-            type="tel"
-            autoComplete="tel"
+            error={errors.message?.message}
+            placeholder={FORM_FIELDS.message.placeholder}
+            rows={FORM_FIELDS.message.rows}
           />
         </FormField>
-      </div>
 
-      <FormField label={FORM_FIELDS.service.label} error={errors.service?.message} required>
-        <SelectInput
-          register={register('service', { required: 'Please select a service' })}
-          error={errors.service?.message}
-          options={SERVICE_OPTIONS}
-          placeholder={FORM_FIELDS.service.placeholder}
-          value={selectedService}
+        {/* Honeypot spam protection */}
+        <input
+          type="text"
+          tabIndex="-1"
+          aria-hidden="true"
+          className="hidden"
+          {...register('_honey')}
         />
-      </FormField>
 
-      <FormField label={FORM_FIELDS.message.label} error={errors.message?.message} required>
-        <TextArea
-          register={register('message', {
-            required: 'Please describe your requirements',
-            minLength: { value: 20, message: 'Please provide at least 20 characters' },
-          })}
-          error={errors.message?.message}
-          placeholder={FORM_FIELDS.message.placeholder}
-          rows={FORM_FIELDS.message.rows}
-        />
-      </FormField>
+        <AnimatePresence initial={false}>
+          {status === 'error' && (
+            <motion.div
+              role="alert"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className="overflow-hidden"
+            >
+              <div className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-3.5 sm:p-4">
+                <AlertCircle
+                  size={18}
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                  className="mt-0.5 shrink-0 text-red-600"
+                />
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-semibold text-red-800">Message not sent</p>
+                  <p className="mt-0.5 break-words text-sm leading-relaxed text-red-700">
+                    {serverError}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setStatus('idle')}
+                  aria-label="Dismiss error"
+                  className="-m-1.5 shrink-0 rounded-md p-1.5 text-red-500 transition-colors hover:bg-red-100 hover:text-red-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-600"
+                >
+                  <X size={16} />
+                </button>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+        <button
+          type="submit"
+          disabled={status === 'loading'}
+          className="btn-primary w-full justify-center py-3 disabled:opacity-70 disabled:cursor-not-allowed"
+        >
+          {status === 'loading' ? (
+            <>
+              <Loader2 size={16} className="animate-spin" />
+              Sending…
+            </>
+          ) : (
+            <>
+              Send Message
+              <SendHorizontal size={16} strokeWidth={1.5} />
+            </>
+          )}
+        </button>
 
-      {/* Honeypot spam protection */}
-      <input
-        type="text"
-        tabIndex="-1"
-        aria-hidden="true"
-        className="hidden"
-        {...register('_honey')}
-      />
-
-      <AnimatePresence>
-        {status === 'error' && (
-          <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            className="flex items-start gap-2.5 p-4 bg-red-50 border border-red-100 rounded-lg"
-            role="alert"
-          >
-            <Shield size={16} className="text-red-500 shrink-0 mt-0.5" strokeWidth={1.5} />
-            <p className="text-sm text-red-700">{serverError}</p>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      <button
-        type="submit"
-        disabled={status === 'loading'}
-        className="btn-primary w-full justify-center py-3 disabled:opacity-70 disabled:cursor-not-allowed"
-      >
-        {status === 'loading' ? (
-          <>
-            <Loader2 size={16} className="animate-spin" />
-            Sending…
-          </>
-        ) : (
-          <>
-            Send Message
-            <SendHorizontal size={16} strokeWidth={1.5} />
-          </>
-        )}
-      </button>
-
-      <p className="text-xs text-text-secondary/60 text-center">
-        By submitting this form you agree to our Privacy Policy. We never share your data with third
-        parties.
-      </p>
-    </form>
+        <p className="text-xs text-text-secondary/60 text-center">
+          By submitting this form you agree to our Privacy Policy. We never share your data with
+          third parties.
+        </p>
+      </form>
+    </>
   );
 }
 
@@ -312,7 +448,7 @@ export default function ContactPage() {
             {/* Right: form */}
             <div className="lg:col-span-3">
               <div className="card p-5 sm:p-8 lg:p-10 bg-bg">
-                <div className="mb-8">
+                {/* <div className="mb-8">
                   <h2 className="font-headings text-xl font-bold text-text-primary mb-1">
                     Send Us a Message
                   </h2>
@@ -320,7 +456,7 @@ export default function ContactPage() {
                     Fill out the form and a consultant will reach out to you within 24 business
                     hours.
                   </p>
-                </div>
+                </div> */}
                 <ContactForm />
               </div>
             </div>

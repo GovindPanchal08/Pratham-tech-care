@@ -73,7 +73,8 @@ function Hero() {
               variants={itemVariants}
               className="font-headings text-3xl sm:text-4xl lg:text-5xl font-extrabold text-text-primary tracking-tight leading-[1.1] mb-6"
             >
-              Empowering Businesses Through <span className='text-accent'>Reliable IT Solutions</span>.
+              Empowering Businesses Through{' '}
+              <span className="text-accent">Reliable IT Solutions</span>.
             </motion.h1>
 
             {/* Subtext */}
@@ -91,7 +92,10 @@ function Hero() {
               <Link to="/contact" className="btn-primary rounded-full">
                 Get a Free Consultation
               </Link>
-              <Link to="/services" className="btn-secondary rounded-full bg-transparent">
+              <Link
+                to="/services"
+                className="btn-secondary text-secondary bg-secondary/20 border-secondary rounded-full bg-transparent"
+              >
                 Explore Services
               </Link>
             </motion.div>

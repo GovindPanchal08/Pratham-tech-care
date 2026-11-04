@@ -198,11 +198,6 @@ export default function AboutPage() {
               {/* top glow */}
               <div className="absolute top-0 left-8 right-8 h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
-              {/* large faint bg number */}
-              <span className="absolute bottom-4 right-6 text-8xl font-headings font-bold text-text-primary/[0.03] select-none pointer-events-none leading-none">
-                01
-              </span>
-
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-bg-subtle mb-6 self-start">
                 <span className="w-1.5 h-1.5 rounded-full bg-accent" />
                 <span className="text-[10px] font-semibold tracking-widest uppercase text-text-secondary">
@@ -224,12 +219,6 @@ export default function AboutPage() {
                 <span className="text-[10px] font-semibold tracking-widest uppercase text-text-tertiary">
                   Where we're headed
                 </span>
-                <div className="w-7 h-7 rounded-full border border-border flex items-center justify-center group-hover:border-accent/40 group-hover:bg-accent/5 transition-colors duration-200">
-                  <ArrowUpRight
-                    size={13}
-                    className="text-text-tertiary group-hover:text-accent transition-colors duration-200"
-                  />
-                </div>
               </div>
             </motion.div>
 
@@ -256,12 +245,6 @@ export default function AboutPage() {
               />
               <div className="absolute -bottom-12 -right-12 w-48 h-48 rounded-full bg-white/5 pointer-events-none" />
               <div className="absolute -top-8 -left-8 w-32 h-32 rounded-full bg-white/5 pointer-events-none" />
-
-              {/* large faint bg number */}
-              <span className="absolute bottom-4 right-6 text-8xl font-headings font-bold text-white/5 select-none pointer-events-none leading-none">
-                02
-              </span>
-
               <div className="relative inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/20 bg-white/10 mb-6 self-start">
                 <span className="w-1.5 h-1.5 rounded-full bg-white" />
                 <span className="text-[10px] font-semibold tracking-widest uppercase text-white/80">
@@ -283,9 +266,6 @@ export default function AboutPage() {
                 <span className="text-[10px] font-semibold tracking-widest uppercase text-white/50">
                   How we operate
                 </span>
-                <div className="w-7 h-7 rounded-full border border-white/20 bg-white/10 flex items-center justify-center">
-                  <ArrowUpRight size={13} className="text-white/70" />
-                </div>
               </div>
             </motion.div>
           </div>

@@ -16,10 +16,10 @@ export const CONTACT_INFO = [
     href: `mailto:${SITE_CONFIG.email}`,
   },
   {
-  icon:"Linkedin",
-  label:"LinkedIn",
-  value: "Follow Us",
-  href: SITE_CONFIG.social.linkedin,
+    icon: 'Linkedin',
+    label: 'LinkedIn',
+    value: 'Follow Us',
+    href: SITE_CONFIG.social.linkedin,
   },
   {
     icon: 'MapPin',
@@ -35,10 +35,16 @@ export const CONTACT_INFO = [
   },
 ];
 
-export const SERVICE_OPTIONS = SERVICES.map((s) => ({
-  value: s.id,
-  label: s.title,
-}));
+export const SERVICE_OPTIONS = [
+  ...SERVICES.map((s) => ({
+    value: s.id,
+    label: s.title,
+  })),
+  {
+    value: 'others',
+    label: 'Others',
+  },
+];
 
 export const FORM_FIELDS = {
   name: { placeholder: 'Your full name', label: 'Full Name' },

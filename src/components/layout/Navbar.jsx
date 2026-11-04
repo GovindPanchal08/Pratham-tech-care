@@ -9,7 +9,7 @@ import logo from '../../assets/l.png';
 function Logo() {
   return (
     <Link to="/" className="flex items-center shrink-0" aria-label={SITE_CONFIG.name}>
-      <img src={logo} alt="Pratham Tech Care" className="h-28 sm:h-30 w-auto object-cover mt-3 " />
+      <img src={logo} alt="Pratham Tech Care" className="h-32 sm:h-40 w-auto object-cover mt-3 " />
     </Link>
   );
 }

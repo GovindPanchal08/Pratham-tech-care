@@ -9,6 +9,7 @@ export default function CTABanner({
   primaryHref = '/contact',
   secondaryLabel = 'View Our Services',
   secondaryHref = '/services',
+  isService = false,
 }) {
   const shouldReduce = useReducedMotion();
 
@@ -54,19 +55,21 @@ export default function CTABanner({
                   </Link>
                 </motion.div>
 
-                <motion.div
-                  className="w-full sm:w-auto"
-                  whileHover={shouldReduce ? {} : { scale: 1.02 }}
-                  whileTap={shouldReduce ? {} : { scale: 0.98 }}
-                  transition={{ duration: 0.15 }}
-                >
-                  <Link
-                    to={secondaryHref}
-                    className="flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 bg-transparent text-white font-semibold text-sm rounded-full hover:bg-white/10 border border-white/20 transition-colors duration-150"
+                {!isService && (
+                  <motion.div
+                    className="w-full sm:w-auto"
+                    whileHover={shouldReduce ? {} : { scale: 1.02 }}
+                    whileTap={shouldReduce ? {} : { scale: 0.98 }}
+                    transition={{ duration: 0.15 }}
                   >
-                    {secondaryLabel}
-                  </Link>
-                </motion.div>
+                    <Link
+                      to={secondaryHref}
+                      className="flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 bg-transparent text-white font-semibold text-sm rounded-full hover:bg-white/10 border border-white/20 transition-colors duration-150"
+                    >
+                      {secondaryLabel}
+                    </Link>
+                  </motion.div>
+                )}
               </div>
             </motion.div>
           </div>
