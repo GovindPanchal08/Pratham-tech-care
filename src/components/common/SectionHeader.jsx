@@ -1,49 +1,83 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
+
+const EASE = [0.22, 1, 0.36, 1];
 
 export default function SectionHeader({ tag, title, subtitle, center = false, light = false }) {
+  const reduce = useReducedMotion();
+
+  const container = {
+    hidden: {},
+    visible: { transition: { staggerChildren: reduce ? 0 : 0.1 } },
+  };
+
+  const fadeUp = {
+    hidden: { opacity: reduce ? 1 : 0, y: reduce ? 0 : 16 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: reduce ? 0 : 0.7, ease: EASE },
+    },
+  };
+
+  // The short rule beside the eyebrow draws in once
+  const rule = reduce
+    ? {}
+    : {
+        hidden: { scaleX: 0 },
+        visible: { scaleX: 1, transition: { duration: 0.8, delay: 0.15, ease: EASE } },
+      };
+
+  const tagColor = light ? 'text-white/80' : 'text-secondary';
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5 }}
-      className={`max-w-2xl ${center ? 'mx-auto text-center' : ''} mb-14 lg:mb-16`}
+      variants={container}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, margin: '-60px' }}
+      className={`max-w-2xl mb-14 lg:mb-16 ${center ? 'mx-auto text-center' : ''}`}
     >
       {tag && (
-        <div
-          className={`
-      inline-flex items-center gap-2 mb-2
-      px-3.5 py-1
-      text-[10px] sm:text-[11px] font-semibold tracking-widest uppercase
-      rounded-full border
-      ${center ? 'mx-auto flex' : 'inline-flex'}
-      ${
-        light
-          ? 'text-white/90 bg-white/10 border-white/15'
-          : 'text-secondary bg-secondary/10 border-secondary/15'
-      }
-    `}
+        <motion.div
+          variants={fadeUp}
+          className={`flex items-center gap-3 mb-4 ${center ? 'justify-center' : ''} ${tagColor}`}
         >
-          {tag}
-        </div>
+          <motion.span
+            aria-hidden="true"
+            variants={rule}
+            className="h-px w-8 origin-left bg-current opacity-60"
+          />
+          <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em]">
+            {tag}
+          </span>
+          {center && (
+            <motion.span
+              aria-hidden="true"
+              variants={rule}
+              className="h-px w-8 origin-right bg-current opacity-60"
+            />
+          )}
+        </motion.div>
       )}
 
-      <h2
-        className={`font-headings text-3xl lg:text-4xl font-bold tracking-tight text-balance ${
+      <motion.h2
+        variants={fadeUp}
+        className={`font-headings text-[1.75rem] sm:text-3xl lg:text-[2.5rem] font-bold leading-[1.15] tracking-[-0.02em] text-balance ${
           light ? 'text-white' : 'text-text-primary'
         }`}
       >
         {title}
-      </h2>
+      </motion.h2>
 
       {subtitle && (
-        <p
-          className={`mt-4 text-sm sm:text-base leading-relaxed ${
-            light ? 'text-white/75' : 'text-text-secondary'
-          }`}
+        <motion.p
+          variants={fadeUp}
+          className={`mt-4 max-w-[52ch] text-[0.9375rem] sm:text-base leading-[1.7] text-pretty ${
+            center ? 'mx-auto' : ''
+          } ${light ? 'text-white/70' : 'text-text-secondary'}`}
         >
           {subtitle}
-        </p>
+        </motion.p>
       )}
     </motion.div>
   );

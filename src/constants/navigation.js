@@ -32,6 +32,7 @@ export const FOOTER_LINKS = {
     { label: 'About Us', path: '/about' },
     { label: 'Our Clients', path: '/clients' },
     { label: 'Contact Us', path: '/contact' },
+    { label: 'Services', path: '/services' },
   ],
   legal: [
     { label: 'Privacy Policy', path: '/privacy' },

@@ -1,5 +1,14 @@
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useReducedMotion } from 'framer-motion';
+import {
+  motion,
+  useReducedMotion,
+  useMotionValue,
+  useSpring,
+  useMotionTemplate,
+  animate,
+  useInView,
+} from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import * as LucideIcons from 'lucide-react';
 import SEOHead from '../../components/common/SEOHead';
@@ -41,60 +50,221 @@ const DynamicIcon = ({ name, size = 20, className = '' }) => {
   return <IconComponent size={size} className={className} />;
 };
 
-function Hero() {
-  const shouldReduce = useReducedMotion();
+const HERO_STATS = [
+  { value: 75, suffix: '+', decimals: 0, label: 'Projects' },
+  { value: 10, suffix: '+', decimals: 0, label: "Years of Director's Experience" },
+  { value: 99.9, suffix: '%', decimals: 1, label: 'Uptime' },
+  { value: 25, suffix: '+', decimals: 0, label: 'Clients' },
+];
 
-  const containerVariants = {
-    hidden: {},
-    visible: {
-      transition: {
-        staggerChildren: shouldReduce ? 0 : 0.07,
+const HERO_EASE = [0.16, 1, 0.3, 1];
+
+// Ordered sequence: headline -> subtext -> buttons -> stats -> counters
+const T = {
+  headlineStart: 0.1,
+  headlineStep: 0.07,
+  headlineDuration: 0.7,
+  subStart: 0.5,
+  subStep: 0.015,
+  buttons: 1.0,
+  stats: 1.2,
+  counters: 1.2,
+};
+
+function AnimatedCounter({ value, suffix = '', decimals = 0, reduce }) {
+  const [display, setDisplay] = useState((0).toFixed(decimals));
+
+  useEffect(() => {
+    if (reduce) return;
+
+    const controls = animate(0, value, {
+      duration: 1.6,
+      delay: T.counters,
+      ease: HERO_EASE,
+      onUpdate: (latest) => {
+        setDisplay(latest.toFixed(decimals));
       },
-    },
-  };
+    });
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 16 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: 'easeOut' } },
+    return () => controls.stop();
+  }, [value, decimals, reduce]);
+
+  return (
+    <span className="tabular-nums inline-flex items-baseline">
+      <span>{reduce ? value.toFixed(decimals) : display}</span>
+      {suffix && <span className="text-accent font-bold ml-0.5">{suffix}</span>}
+    </span>
+  );
+}
+
+function AnimatedHeadline({ reduce }) {
+  const words = ['Empowering', 'Businesses', 'Through', 'Reliable', 'IT', 'Solutions'];
+  const ACCENT_FROM = 4; // "IT Solutions." in accent colour
+
+  const wordVariants = {
+    hidden: { y: reduce ? 0 : '110%', opacity: reduce ? 1 : 0 },
+    visible: (i) => ({
+      y: 0,
+      opacity: 1,
+      transition: {
+        duration: reduce ? 0 : T.headlineDuration,
+        delay: reduce ? 0 : T.headlineStart + i * T.headlineStep,
+        ease: HERO_EASE,
+      },
+    }),
   };
 
   return (
-    <section className="relative bg-bg  py-12 lg:py-20 overflow-hidden">
-      <div className="container-xl">
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center"
-        >
-          <div className="lg:col-span-7 flex flex-col justify-center text-left">
-            {/* Title */}
-            <motion.h1
-              variants={itemVariants}
-              className="font-headings text-3xl sm:text-4xl lg:text-5xl font-extrabold text-text-primary tracking-tight leading-[1.1] mb-6"
+    <h1 className="font-headings text-3xl sm:text-5xl lg:text-[3.5rem] font-extrabold text-text-primary tracking-tight leading-[1.08] mb-6 text-balance">
+      {words.map((word, idx) => {
+        const isLast = idx === words.length - 1;
+        return (
+          <span
+            key={word}
+            className={`inline-block overflow-hidden align-bottom pb-1 -mb-1 ${isLast ? '' : 'mr-[0.26em]'}`}
+          >
+            <motion.span
+              className={`inline-block will-change-transform ${idx >= ACCENT_FROM ? 'text-accent' : ''}`}
+              custom={idx}
+              variants={wordVariants}
+              initial="hidden"
+              animate="visible"
             >
-              Empowering Businesses Through{' '}
-              <span className="text-accent">Reliable IT Solutions</span>.
-            </motion.h1>
+              {word}
+              {isLast && '.'}
+            </motion.span>
+          </span>
+        );
+      })}
+    </h1>
+  );
+}
 
-            {/* Subtext */}
-            <motion.p
-              variants={itemVariants}
-              className="text-sm sm:text-base text-text-secondary leading-relaxed max-w-xl mb-8 font-sans"
-            >
-              Helping organizations stay connected, secure, and productive through dependable
-              technology services and expert technical support. We take the complexity out of IT, so
-              businesses can focus on what matters most — growth and success.
-            </motion.p>
+function WordReveal({ text, reduce, className }) {
+  if (reduce) return <p className={className}>{text}</p>;
+
+  const words = text.split(' ');
+
+  return (
+    <p className={className}>
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true">
+        {words.map((word, i) => (
+          <motion.span
+            key={i}
+            className={`inline-block will-change-transform ${i < words.length - 1 ? 'mr-[0.28em]' : ''}`}
+            initial={{ opacity: 0, y: 10, filter: 'blur(6px)' }}
+            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            transition={{
+              duration: 0.6,
+              delay: T.subStart + i * T.subStep,
+              ease: HERO_EASE,
+            }}
+          >
+            {word}
+          </motion.span>
+        ))}
+      </span>
+    </p>
+  );
+}
+
+function Hero() {
+  const shouldReduce = useReducedMotion();
+  const sectionRef = useRef(null);
+
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const smoothX = useSpring(mouseX, { stiffness: 60, damping: 26, mass: 1 });
+  const smoothY = useSpring(mouseY, { stiffness: 60, damping: 26, mass: 1 });
+  const [isHovered, setIsHovered] = useState(false);
+
+  // Softer than before: one quiet glow instead of a stacked multi-colour wash
+  const spotlightGradient = useMotionTemplate`radial-gradient(640px circle at ${smoothX}px ${smoothY}px, rgb(var(--color-accent) / 0.09) 0%, rgb(var(--color-accent) / 0.03) 40%, transparent 75%)`;
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    mouseX.set(rect.width / 2);
+    mouseY.set(rect.height / 2);
+  }, [mouseX, mouseY]);
+
+  const handleMouseMove = (e) => {
+    if (shouldReduce || !sectionRef.current) return;
+    const rect = sectionRef.current.getBoundingClientRect();
+    mouseX.set(e.clientX - rect.left);
+    mouseY.set(e.clientY - rect.top);
+  };
+
+  // Used by buttons and stats; each gets its own start time
+  const fadeUp = (delay) => ({
+    initial: { opacity: 0, y: shouldReduce ? 0 : 16 },
+    animate: { opacity: 1, y: 0 },
+    transition: {
+      duration: shouldReduce ? 0 : 0.7,
+      delay: shouldReduce ? 0 : delay,
+      ease: HERO_EASE,
+    },
+  });
+
+  return (
+    <section
+      ref={sectionRef}
+      onMouseMove={handleMouseMove}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      className="relative bg-bg py-16 sm:py-20 lg:py-24 overflow-hidden border-b border-border/60"
+    >
+      {/* Ambient base gradient: single, faint, top-weighted */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 70% 50% at 50% 0%, rgb(var(--color-accent) / 0.06), transparent 70%)',
+        }}
+      />
+
+      {/* Interactive mouse-following glow */}
+      {!shouldReduce && (
+        <motion.div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: isHovered ? 1 : 0.3 }}
+          transition={{ duration: 1.2, ease: HERO_EASE }}
+          style={{ background: spotlightGradient }}
+        />
+      )}
+
+      <div className="relative container-xl">
+        <div className="max-w-4xl mx-auto flex flex-col items-center text-center">
+          <AnimatedHeadline reduce={shouldReduce} />
+
+          <div className="w-full flex flex-col items-center">
+            {/* Subtext: word by word */}
+            <WordReveal
+              reduce={shouldReduce}
+              className="text-sm sm:text-base lg:text-lg text-text-secondary leading-relaxed max-w-2xl mb-8 sm:mb-10 font-sans text-balance"
+              text="Helping organizations stay connected, secure, and productive through dependable technology services and expert technical support. We take the complexity out of IT, so businesses can focus on what matters most — growth and success."
+            />
 
             {/* Buttons */}
-            <motion.div variants={itemVariants} className="flex flex-wrap items-center gap-4 mb-10">
-              <Link to="/contact" className="btn-primary rounded-full">
+            <motion.div
+              {...fadeUp(T.buttons)}
+              className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto mb-12 sm:mb-14"
+            >
+              <Link
+                to="/contact"
+                className="btn-primary rounded-full w-full sm:w-auto justify-center shadow-sm"
+              >
                 Get a Free Consultation
+                <ArrowRight size={16} />
               </Link>
               <Link
                 to="/services"
-                className="btn-secondary text-secondary bg-secondary/20 border-secondary rounded-full bg-transparent"
+                className="btn-secondary text-secondary bg-secondar border-secondary/60 hover:bg-secondary/15 rounded-full w-full sm:w-auto justify-center"
               >
                 Explore Services
               </Link>
@@ -102,49 +272,34 @@ function Hero() {
 
             {/* Stats Row */}
             <motion.div
-              variants={itemVariants}
-              className="grid grid-cols-2 sm:grid-cols-4 gap-2  pt-4 sm:pt-10"
+              {...fadeUp(T.stats)}
+              className="w-full max-w-3xl grid grid-cols-2 sm:grid-cols-4 gap-y-8 pt-2 sm:divide-x sm:divide-border/70"
             >
-              <div>
-                <div className="font-display text-2xl sm:text-3xl font-semibold text-text-primary">
-                  75+
+              {HERO_STATS.map((stat) => (
+                <div
+                  key={stat.label}
+                  className="flex flex-col items-center text-center px-4 odd:border-r odd:border-border/60 sm:odd:border-r-0"
+                >
+                  <div className="font-headings text-3xl sm:text-4xl lg:text-[2.65rem] font-bold text-text-primary tracking-tight leading-none">
+                    <AnimatedCounter
+                      value={stat.value}
+                      suffix={stat.suffix}
+                      decimals={stat.decimals}
+                      reduce={shouldReduce}
+                    />
+                  </div>
+                  <div className="text-xs sm:text-[13px] font-medium text-text-secondary mt-2 leading-snug max-w-[16ch]">
+                    {stat.label}
+                  </div>
                 </div>
-                <div className="text-[10px] sm:text-xs font-semibold text-text-secondary mt-1">
-                  Projects
-                </div>
-              </div>
-              <div>
-                <div className="font-display text-2xl sm:text-3xl font-semibold text-text-primary">
-                  10+
-                </div>
-                <div className="text-[10px] sm:text-xs font-semibold text-text-secondary mt-1">
-                  Years of Director's Experience
-                </div>
-              </div>
-              <div>
-                <div className="font-display text-2xl sm:text-3xl font-semibold text-text-primary">
-                  99.9%
-                </div>
-                <div className="text-[10px] sm:text-xs font-semibold text-text-secondary mt-1">
-                  Uptime
-                </div>
-              </div>
-              <div>
-                <div className="font-display text-2xl sm:text-3xl font-semibold text-text-primary">
-                  25+
-                </div>
-                <div className="text-[10px] sm:text-xs font-semibold text-text-secondary mt-1">
-                  Clients
-                </div>
-              </div>
+              ))}
             </motion.div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
 }
-
 function ServicesGrid() {
   const shouldReduce = useReducedMotion();
 
@@ -201,83 +356,286 @@ function ServicesGrid() {
   );
 }
 
+const HIGHLIGHTS = ['professional', 'decade', 'industry experience'];
+const HL_EASE = [0.22, 1, 0.36, 1];
+
+// Accent phrase, in three beats once the lead has appeared:
+// 1) a soft marker sweeps in behind the word
+// 2) the accent colour wipes across the letters
+// 3) a hand-drawn underline strokes in beneath
+// Hover deepens the marker and thickens the stroke.
+function Highlight({ children, order, reduce }) {
+  const start = 0.6 + order * 0.45;
+
+  const marker = reduce
+    ? {}
+    : {
+        hidden: { scaleX: 0 },
+        visible: { scaleX: 1, transition: { duration: 0.8, delay: start, ease: HL_EASE } },
+      };
+
+  const wipe = reduce
+    ? {}
+    : {
+        hidden: { clipPath: 'inset(0 100% 0 0)' },
+        visible: {
+          clipPath: 'inset(0 0% 0 0)',
+          transition: { duration: 0.8, delay: start + 0.05, ease: HL_EASE },
+        },
+      };
+
+  const stroke = reduce
+    ? {}
+    : {
+        hidden: { pathLength: 0, opacity: 0 },
+        visible: {
+          pathLength: 1,
+          opacity: 1,
+          transition: {
+            pathLength: { duration: 0.9, delay: start + 0.45, ease: HL_EASE },
+            opacity: { duration: 0.01, delay: start + 0.45 },
+          },
+        },
+      };
+
+  return (
+    <span className="group relative inline-block isolate cursor-default">
+      <motion.span
+        aria-hidden="true"
+        variants={marker}
+        className="absolute -inset-x-[0.1em] inset-y-[0.06em] -z-10 origin-left rounded-[0.18em] bg-accent/10 transition-colors duration-300 group-hover:bg-accent/20"
+      />
+
+      {/* base text keeps the heading colour; accent copy wipes over it */}
+      <span className="relative">{children}</span>
+      <motion.span aria-hidden="true" variants={wipe} className="absolute inset-0 text-accent">
+        {children}
+      </motion.span>
+
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 100 10"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute left-0 -bottom-[0.2em] h-[0.3em] w-full overflow-visible text-accent"
+      >
+        <motion.path
+          d="M1 6 C 18 1, 36 9, 56 4 S 86 3, 99 5"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          vectorEffect="non-scaling-stroke"
+          variants={stroke}
+          className="transition-[stroke-width] duration-300 group-hover:[stroke-width:4px]"
+        />
+      </svg>
+    </span>
+  );
+}
+
 function WhyUs() {
   const shouldReduce = useReducedMotion();
 
-  const chunks = [
+  const [lead, ...support] = [
     'Led by professional with over a decade of industry experience.',
     'We combine practical expertise and a customer-first approach to deliver reliable technology solutions.',
     'From day-to-day technical support to complete IT infrastructure projects, we help businesses operate smoothly, securely, and efficiently.',
   ];
+
+  const ease = [0.22, 1, 0.36, 1];
+
+  const leadParts = lead.split(new RegExp(`(${HIGHLIGHTS.join('|')})`, 'g'));
+  let hlOrder = -1;
+
+  const leadVariant = shouldReduce
+    ? {}
+    : {
+        hidden: { opacity: 0, y: 16 },
+        visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease } },
+      };
+
+  // Divider line draws left to right as each point appears
+  const ruleVariant = shouldReduce
+    ? {}
+    : {
+        hidden: { scaleX: 0 },
+        visible: { scaleX: 1, transition: { duration: 1.1, delay: 0.1, ease } },
+      };
+
+  const supportVariant = shouldReduce
+    ? {}
+    : {
+        hidden: { opacity: 0 },
+        visible: { opacity: 1, transition: { duration: 0.8, ease } },
+      };
 
   return (
     <section className="section-padding bg-bg-subtle border-y border-border overflow-hidden">
       <div className="container-xl">
         <SectionHeader tag="Why Pratham Tech Care" title="Reliable Technology. Trusted Support." />
 
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-16">
-          {/* left marker column */}
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-16">
+          {/* marker */}
           <div className="lg:col-span-3">
-            <div className="lg:sticky lg:top-32 flex flex-col gap-6">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center shrink-0">
-                  <DynamicIcon name="Quote" size={18} className="text-accent" />
-                </div>
-                <div className="h-px flex-1 bg-border" />
-              </div>
-              <p className="text-xs text-text-tertiary leading-relaxed max-w-[180px]">
+            <div className="lg:sticky lg:top-32 flex lg:flex-col items-start gap-4">
+              <motion.div
+                initial={shouldReduce ? false : { opacity: 0, scale: 0.6, rotate: -18 }}
+                whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+                viewport={{ once: true, margin: '-100px' }}
+                transition={{ duration: 0.9, ease }}
+                whileHover={shouldReduce ? undefined : { rotate: 8, scale: 1.1 }}
+                className="cursor-default"
+              >
+                <DynamicIcon name="Quote" size={36} className="text-accent" strokeWidth={1.25} />
+              </motion.div>
+              <p className="text-sm text-text-tertiary leading-relaxed max-w-[200px]">
                 A short statement on how we approach every engagement.
               </p>
             </div>
           </div>
 
-          {/* reveal text — one-time on scroll into view */}
+          {/* statement — plays once */}
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: '-100px' }}
             variants={{
               hidden: {},
-              visible: { transition: { staggerChildren: shouldReduce ? 0 : 0.18 } },
+              visible: { transition: { staggerChildren: shouldReduce ? 0 : 0.2 } },
             }}
-            className="lg:col-span-9 space-y-6 lg:space-y-8"
+            className="lg:col-span-9"
           >
-            {chunks.map((chunk, i) => (
-              <motion.div
-                key={i}
-                variants={
-                  shouldReduce
-                    ? {}
-                    : {
-                        hidden: { opacity: 0, x: 24 },
-                        visible: {
-                          opacity: 1,
-                          x: 0,
-                          transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
-                        },
-                      }
-                }
-                className="flex gap-5 lg:gap-8"
-              >
-                <span className="font-headings font-bold text-sm lg:text-base text-accent shrink-0 pt-1 w-6 lg:w-8">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <p
-                  className={`leading-relaxed text-text-primary text-base lg:text-lg text-text-secondary`}
-                >
-                  {chunk}
-                </p>
-              </motion.div>
-            ))}
+            <motion.p
+              variants={leadVariant}
+              className="font-headings font-medium text-text-primary text-[1.75rem] sm:text-4xl lg:text-5xl leading-[1.15] tracking-[-0.02em] max-w-[22ch] sm:max-w-[26ch] lg:max-w-[24ch] text-balance"
+            >
+              {leadParts.map((part, i) => {
+                if (!HIGHLIGHTS.includes(part)) return part;
+                hlOrder += 1;
+                return (
+                  <Highlight key={i} order={hlOrder} reduce={shouldReduce}>
+                    {part}
+                  </Highlight>
+                );
+              })}
+            </motion.p>
+
+            <div className="mt-12 lg:mt-20 grid md:grid-cols-2 gap-x-12 lg:gap-x-16 gap-y-8 max-w-3xl">
+              {support.map((text, i) => (
+                <motion.div key={i} variants={supportVariant} className="group relative pt-5">
+                  <motion.span
+                    aria-hidden="true"
+                    variants={ruleVariant}
+                    className="absolute top-0 left-0 h-px w-full origin-left bg-text-primary/15 transition-colors duration-300 group-hover:bg-accent"
+                  />
+                  <p className="text-base text-text-secondary leading-[1.7] transition-colors duration-300 group-hover:text-text-primary">
+                    {text}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
           </motion.div>
         </div>
       </div>
     </section>
   );
 }
+const EASE = [0.22, 1, 0.36, 1];
+
+// Timing for the one-time "hover wave" that runs on first view (desktop)
+const WAVE = {
+  delay: 0.5, // seconds after the section scrolls into view
+  step: 0.09, // seconds between one pill lighting up and the next
+  hold: 650, // ms each pill stays in its hover look
+};
+
+// A pill is `data-active` when either the load wave reaches it (desktop)
+// or it sits in the centre band of the screen (touch / small screens).
+function IndustryChip({ industry, variants, active, scrollMode, reduce }) {
+  const ref = useRef(null);
+  // Narrow band around the middle of the viewport, so it reads like a moving highlight
+  const inBand = useInView(ref, { margin: '-42% 0px -42% 0px' });
+
+  const isActive = reduce ? false : scrollMode ? inBand : active;
+
+  return (
+    <motion.li
+      ref={ref}
+      variants={variants}
+      data-active={isActive ? 'true' : 'false'}
+      whileHover={
+        reduce ? undefined : { y: -2, transition: { type: 'spring', stiffness: 400, damping: 26 } }
+      }
+      whileTap={reduce ? undefined : { scale: 0.97 }}
+      className="group relative isolate inline-flex items-center gap-2 overflow-hidden rounded-full border border-border bg-bg px-4 py-2 cursor-default transition-[border-color,box-shadow,translate] duration-300 hover:border-accent/50 hover:shadow-[0_8px_20px_-10px_rgb(var(--color-accent)/0.45)] data-[active=true]:border-accent/50 data-[active=true]:shadow-[0_8px_20px_-10px_rgb(var(--color-accent)/0.45)] data-[active=true]:[translate:0_-2px]"
+    >
+      {/* soft fill sweeps in from the left */}
+      <span
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 origin-left scale-x-0 bg-accent/[0.07] transition-transform duration-300 ease-out group-hover:scale-x-100 group-data-[active=true]:scale-x-100"
+      />
+
+      <DynamicIcon
+        name={industry.icon}
+        size={14}
+        className="text-text-tertiary transition-all duration-300 group-hover:-rotate-6 group-hover:scale-110 group-hover:text-accent group-data-[active=true]:-rotate-6 group-data-[active=true]:scale-110 group-data-[active=true]:text-accent"
+      />
+      <span className="text-sm font-medium text-text-secondary transition-colors duration-300 group-hover:text-text-primary group-data-[active=true]:text-text-primary">
+        {industry.name}
+      </span>
+    </motion.li>
+  );
+}
 
 function Industries() {
   const shouldReduce = useReducedMotion();
+  const listRef = useRef(null);
+  const inView = useInView(listRef, { once: true, margin: '-80px' });
+
+  // Touch devices and small screens can't hover, so they get the scroll-driven version
+  const [scrollMode, setScrollMode] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia('(hover: none), (max-width: 767px)');
+    const update = () => setScrollMode(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+
+  // Desktop: on first view, light each pill up in order, start to end, once
+  const [waveActive, setWaveActive] = useState(() => INDUSTRIES.map(() => false));
+  useEffect(() => {
+    if (!inView || scrollMode || shouldReduce) return;
+
+    const timers = [];
+    INDUSTRIES.forEach((_, i) => {
+      const on = (WAVE.delay + i * WAVE.step) * 1000;
+      timers.push(
+        setTimeout(() => {
+          setWaveActive((prev) => prev.map((v, idx) => (idx === i ? true : v)));
+        }, on)
+      );
+      timers.push(
+        setTimeout(() => {
+          setWaveActive((prev) => prev.map((v, idx) => (idx === i ? false : v)));
+        }, on + WAVE.hold)
+      );
+    });
+
+    return () => timers.forEach(clearTimeout);
+  }, [inView, scrollMode, shouldReduce]);
+
+  const container = {
+    hidden: {},
+    visible: { transition: { staggerChildren: shouldReduce ? 0 : 0.05 } },
+  };
+
+  const item = shouldReduce
+    ? {}
+    : {
+        hidden: { opacity: 0, y: 12, scale: 0.96 },
+        visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.55, ease: EASE } },
+      };
 
   return (
     <section className="section-padding bg-bg">
@@ -288,58 +646,136 @@ function Industries() {
           subtitle="Our solutions are tailored to the unique compliance, security, and operational requirements of each industry."
         />
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={shouldReduce ? { duration: 0 } : { duration: 0.3 }}
+        <motion.ul
+          ref={listRef}
+          variants={container}
+          initial="hidden"
+          animate={inView ? 'visible' : 'hidden'}
           className="flex flex-wrap gap-2.5 max-w-4xl"
         >
           {INDUSTRIES.map((industry, i) => (
-            <motion.div
+            <IndustryChip
               key={industry.name}
-              initial={{ opacity: 0, scale: 0.94 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              whileHover={shouldReduce ? {} : { y: -2 }}
-              whileTap={shouldReduce ? {} : { scale: 0.97 }}
-              viewport={{ once: true }}
-              transition={
-                shouldReduce
-                  ? { duration: 0 }
-                  : { duration: 0.25, delay: i * 0.035, ease: 'easeOut' }
-              }
-              className="group inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-bg hover:border-accent/50 hover:bg-accent/5 transition-colors duration-200 cursor-default"
-            >
-              <DynamicIcon
-                name={industry.icon}
-                size={14}
-                className="text-text-tertiary group-hover:text-accent transition-colors duration-200"
-              />
-              <span className="text-sm font-medium text-text-secondary group-hover:text-text-primary transition-colors duration-200">
-                {industry.name}
-              </span>
-            </motion.div>
+              industry={industry}
+              variants={item}
+              active={waveActive[i]}
+              scrollMode={scrollMode}
+              reduce={shouldReduce}
+            />
           ))}
-        </motion.div>
+        </motion.ul>
       </div>
     </section>
+  );
+}
+const STEP_EASE = [0.16, 1, 0.3, 1];
+
+// One process step. On desktop it reacts to real hover exactly as before.
+// On touch / small screens it plays the same hover state while the step
+// sits in the middle of the screen, so scrolling "hovers" each step in turn.
+function ProcessStepItem({ step, itemVariants, numberVariants, scrollMode, reduce }) {
+  const ref = useRef(null);
+  const inBand = useInView(ref, { margin: '-40% 0px -40% 0px' });
+  const active = scrollMode && !reduce && inBand;
+
+  return (
+    <motion.div ref={ref} variants={itemVariants}>
+      <motion.div
+        initial="rest"
+        animate={active ? 'hover' : 'rest'}
+        whileHover="hover"
+        data-active={active ? 'true' : 'false'}
+        className="group flex flex-row items-start gap-5 text-left sm:flex-col sm:items-center sm:gap-0 sm:text-center cursor-default"
+      >
+        {/* Oversized half-cropped number matching reference */}
+        <div className="w-14 shrink-0 sm:w-auto flex items-start justify-start sm:justify-center sm:h-14 lg:h-[4.25rem] sm:overflow-hidden sm:mb-4 select-none">
+          <motion.div variants={numberVariants} className="will-change-transform">
+            <motion.span
+              variants={{
+                rest: { y: 0, scale: 1 },
+                hover: {
+                  y: reduce ? 0 : -4,
+                  scale: reduce ? 1 : 1.04,
+                },
+              }}
+              transition={{ duration: 0.45, ease: STEP_EASE }}
+              className="inline-block font-headings font-extrabold text-[3rem] sm:text-[5rem] lg:text-[5.75rem] leading-[0.88] tracking-tighter text-text-secondary/20 group-hover:text-accent group-data-[active=true]:text-accent transition-colors duration-500 ease-out"
+            >
+              {step.step}
+            </motion.span>
+          </motion.div>
+        </div>
+
+        <div className="min-w-0 flex flex-col items-start sm:items-center">
+          {/* Title with underline sweep */}
+          <h3 className="relative inline-block font-headings font-bold text-text-primary text-base sm:text-lg leading-snug mb-2 group-hover:text-accent group-data-[active=true]:text-accent transition-colors duration-500 ease-out">
+            {step.title}
+            <motion.span
+              variants={{
+                rest: { scaleX: 0 },
+                hover: { scaleX: reduce ? 0 : 1 },
+              }}
+              transition={{ duration: 0.45, ease: STEP_EASE }}
+              style={{ originX: 0 }}
+              className="absolute -bottom-0.5 left-0 right-0 h-[1.5px] bg-accent"
+            />
+          </h3>
+
+          <motion.p
+            variants={{
+              rest: { y: 0 },
+              hover: { y: reduce ? 0 : -2 },
+            }}
+            transition={{ duration: 0.4, ease: STEP_EASE }}
+            className="text-xs sm:text-sm text-text-secondary leading-relaxed max-w-[34ch] sm:max-w-[28ch]"
+          >
+            {step.desc}
+          </motion.p>
+        </div>
+      </motion.div>
+    </motion.div>
   );
 }
 
 function TechExpertise() {
   const shouldReduce = useReducedMotion();
+
+  // Touch devices and small screens can't hover, so they get the scroll-driven version
+  const [scrollMode, setScrollMode] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia('(hover: none), (max-width: 767px)');
+    const update = () => setScrollMode(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+
   const containerVariants = {
     hidden: {},
     visible: {
       transition: {
-        staggerChildren: shouldReduce ? 0 : 0.07,
+        staggerChildren: shouldReduce ? 0 : 0.14,
+        delayChildren: shouldReduce ? 0 : 0.08,
       },
     },
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 16 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: 'easeOut' } },
+    hidden: { opacity: 0, y: shouldReduce ? 0 : 12 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: shouldReduce ? 0 : 0.9, ease: STEP_EASE },
+    },
+  };
+
+  const numberVariants = {
+    hidden: { opacity: 0, y: shouldReduce ? 0 : '35%' },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: shouldReduce ? 0 : 1.05, ease: STEP_EASE },
+    },
   };
 
   return (
@@ -351,144 +787,28 @@ function TechExpertise() {
           subtitle="A simple, transparent engagement model — from understanding your needs to keeping you supported long-term."
         />
 
-        {/* desktop — horizontal flow */}
-        <div className="hidden lg:block relative mt-2">
-          <div className="absolute top-7 left-0 right-0 h-px bg-border" />
-          <motion.div
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={
-              shouldReduce
-                ? { duration: 0 }
-                : { duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: 0.2 }
-            }
-            style={{ originX: 0 }}
-            className="absolute top-7 left-0 right-0 h-px bg-accent/40"
-          />
-
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="grid grid-cols-4 gap-6"
-          >
-            {PROCESS.map((step, i) => (
-              <motion.div
-                key={step.step}
-                variants={
-                  shouldReduce
-                    ? {}
-                    : {
-                        hidden: { opacity: 0, y: 16 },
-                        visible: {
-                          opacity: 1,
-                          y: 0,
-                          transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
-                        },
-                      }
-                }
-                whileHover="hover"
-                initial="rest"
-                animate="rest"
-                className="group relative "
-              >
-                {/* number node */}
-                <motion.div
-                  variants={{
-                    rest: { scale: 1, rotate: 0 },
-                    hover: { scale: shouldReduce ? 1 : 1.1, rotate: shouldReduce ? 0 : -6 },
-                  }}
-                  transition={{ duration: 0.3, ease: 'easeOut' }}
-                  className="relative z-10 w-14 h-14 rounded-2xl bg-bg border border-border flex items-center justify-center mb-5 group-hover:border-accent/40 group-hover:bg-accent transition-colors duration-200"
-                >
-                  <span className="font-headings font-bold text-base text-accent group-hover:text-white transition-colors duration-200">
-                    {step.step}
-                  </span>
-                </motion.div>
-
-                {/* title with underline sweep */}
-                <h3 className="font-headings font-bold text-text-primary text-base leading-snug mb-1.5 relative inline-block">
-                  {step.title}
-                  <motion.span
-                    variants={{ rest: { scaleX: 0 }, hover: { scaleX: shouldReduce ? 0 : 1 } }}
-                    transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                    style={{ originX: 0 }}
-                    className="absolute -bottom-0.5 left-0 right-0 h-[1.5px] bg-accent"
-                  />
-                </h3>
-                <motion.p
-                  variants={{ rest: { opacity: 1, x: 0 }, hover: { x: shouldReduce ? 0 : 2 } }}
-                  transition={{ duration: 0.2 }}
-                  className="text-sm text-text-secondary leading-relaxed"
-                >
-                  {step.desc}
-                </motion.p>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-
-        {/* mobile / tablet — horizontal scroll snap */}
-        <div className="lg:hidden mt-2">
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-2 -mx-4 px-4 scrollbar-hide ml-[0.3px]"
-          >
-            {PROCESS.map((step, i) => (
-              <motion.div
-                key={step.step}
-                variants={
-                  shouldReduce
-                    ? {}
-                    : {
-                        hidden: { opacity: 0, x: 16 },
-                        visible: {
-                          opacity: 1,
-                          x: 0,
-                          transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
-                        },
-                      }
-                }
-                whileTap={shouldReduce ? {} : { scale: 0.97 }}
-                transition={{ duration: 0.15 }}
-                className="snap-start  shrink-0 w-[78%] sm:w-[45%] bg-bg border border-border rounded-2xl p-5 active:border-accent/40 transition-colors duration-200"
-              >
-                <div className="flex items-center justify-between mb-4">
-                  <motion.div
-                    whileTap={shouldReduce ? {} : { rotate: -6 }}
-                    transition={{ duration: 0.2 }}
-                    className="w-11 h-11 rounded-xl bg-accent-subtle flex items-center justify-center"
-                  >
-                    <span className="font-headings font-bold text-sm text-accent">{step.step}</span>
-                  </motion.div>
-                  <span className="text-[10px] font-semibold tracking-widest text-text-tertiary">
-                    {String(i + 1).padStart(2, '0')} / {String(PROCESS.length).padStart(2, '0')}
-                  </span>
-                </div>
-                <h3 className="font-headings font-bold text-text-primary text-base leading-snug mb-1.5">
-                  {step.title}
-                </h3>
-                <p className="text-sm text-text-secondary leading-relaxed">{step.desc}</p>
-              </motion.div>
-            ))}
-          </motion.div>
-
-          <div className="flex items-center justify-center gap-1.5 mt-4">
-            {PROCESS.map((step) => (
-              <span key={step.step} className="w-1.5 h-1.5 rounded-full bg-border" />
-            ))}
-          </div>
-        </div>
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-10 gap-x-8 mt-4 sm:mt-8"
+        >
+          {PROCESS.map((step) => (
+            <ProcessStepItem
+              key={step.step}
+              step={step}
+              itemVariants={itemVariants}
+              numberVariants={numberVariants}
+              scrollMode={scrollMode}
+              reduce={shouldReduce}
+            />
+          ))}
+        </motion.div>
       </div>
     </section>
   );
 }
-
 function ClientLogos() {
   const shouldReduce = useReducedMotion();
 
