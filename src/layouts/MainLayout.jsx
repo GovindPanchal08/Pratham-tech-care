@@ -3,6 +3,7 @@ import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import SmoothScroll from '../components/common/SmoothScroll';
 import ScrollToTop from '../components/ui/ScrollToTop';
+import RepairPopup from '../components/common/RepairPopup';
 
 export default function MainLayout() {
   // const { pathname } = useLocation();
@@ -20,6 +21,7 @@ export default function MainLayout() {
         </main>
         <Footer />
         <ScrollToTop />
+        <RepairPopup />
       </div>
     </SmoothScroll>
   );

@@ -6,8 +6,6 @@ import {
   Mail,
   MapPin,
   Clock,
-  CheckCircle,
-  Shield,
   Loader2,
   SendHorizontal,
   ArrowUpRight,
@@ -19,6 +17,7 @@ import PageHero from '../../components/common/PageHero';
 import { FormField, TextInput, TextArea, SelectInput } from '../../components/forms/FormComponents';
 import { SEO } from '../../constants/seo';
 import { CONTACT_INFO, SERVICE_OPTIONS, FORM_FIELDS } from '../../constants/contact';
+import { SITE_CONFIG } from '../../constants/siteConfig';
 import { submitContactForm } from '../../services/contactService';
 import { FaLinkedin } from 'react-icons/fa';
 
@@ -105,57 +104,60 @@ function ContactInfoCard({ item }) {
 const EASE = [0.22, 1, 0.36, 1];
 
 function AnimatedTick({ reduce }) {
-  const draw = (delay, duration) => ({
-    hidden: { pathLength: reduce ? 1 : 0, opacity: reduce ? 1 : 0 },
-    visible: {
-      pathLength: 1,
-      opacity: 1,
-      transition: {
-        pathLength: { delay, duration: reduce ? 0 : duration, ease: EASE },
-        opacity: { delay, duration: 0.01 },
-      },
-    },
-  });
-
   return (
     <div className="relative mb-6 flex h-24 w-24 items-center justify-center">
+      {/* Soft expanding pulse ring */}
       <motion.span
         aria-hidden="true"
-        className="absolute inset-2 rounded-full bg-emerald-50"
+        className="absolute inset-0 rounded-full bg-emerald-400/25"
+        initial={reduce ? { scale: 1, opacity: 0 } : { scale: 0.65, opacity: 0.7 }}
+        animate={reduce ? { scale: 1, opacity: 0 } : { scale: 1.35, opacity: 0 }}
+        transition={{ duration: 0.85, delay: 0.15, ease: EASE }}
+      />
+
+      {/* Soft outer halo */}
+      <motion.span
+        aria-hidden="true"
+        className="absolute inset-2 rounded-full bg-emerald-100"
         initial={{ scale: reduce ? 1 : 0.6, opacity: reduce ? 1 : 0 }}
         animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 0.4, ease: EASE }}
+        transition={{ duration: 0.35, ease: EASE }}
       />
-      <motion.svg
+
+      {/* Solid emerald badge with spring pop + white animated tick */}
+      <motion.div
         aria-hidden="true"
-        viewBox="0 0 52 52"
-        className="relative h-20 w-20"
-        initial="hidden"
-        animate="visible"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        initial={reduce ? { scale: 1, opacity: 1 } : { scale: 0.4, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={
+          reduce ? { duration: 0 } : { type: 'spring', stiffness: 280, damping: 20, delay: 0.05 }
+        }
+        className="relative flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500 shadow-md shadow-emerald-500/25"
       >
-        <motion.circle
-          cx="26"
-          cy="26"
-          r="23"
-          strokeWidth="2.5"
-          className="text-emerald-500"
-          variants={draw(0.1, 0.6)}
-          style={{ rotate: -90, transformOrigin: '50% 50%' }}
-        />
-        <motion.path
-          d="M15 27.5 L23 35 L37.5 19"
-          strokeWidth="3.5"
-          className="text-emerald-600"
-          variants={draw(0.55, 0.4)}
-        />
-      </motion.svg>
+        <svg
+          viewBox="0 0 32 32"
+          className="h-8 w-8 text-white"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="3.25"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <motion.path
+            d="M7.5 16.5 L13.5 22.5 L24.5 10.5"
+            initial={{ pathLength: reduce ? 1 : 0, opacity: reduce ? 1 : 0 }}
+            animate={{ pathLength: 1, opacity: 1 }}
+            transition={{
+              pathLength: { delay: reduce ? 0 : 0.25, duration: reduce ? 0 : 0.4, ease: EASE },
+              opacity: { delay: reduce ? 0 : 0.25, duration: 0.01 },
+            }}
+          />
+        </svg>
+      </motion.div>
     </div>
   );
 }
+
 function SuccessState({ onReset }) {
   const reduce = useReducedMotion();
   const headingRef = useRef(null);
@@ -174,32 +176,39 @@ function SuccessState({ onReset }) {
     <div
       role="status"
       aria-live="polite"
-      className="flex flex-col items-center justify-center bg-bg px-8 py-16 text-center"
+      className="flex flex-col items-center justify-center bg-bg px-4 sm:px-6 py-12 sm:py-16 text-center"
     >
       <AnimatedTick reduce={reduce} />
 
       <motion.h3
         ref={headingRef}
         tabIndex={-1}
-        {...fadeUp(0.8)}
-        className="mb-2 font-headings text-2xl font-bold text-text-primary outline-none"
+        {...fadeUp(0.45)}
+        className="mb-2.5 font-headings text-xl sm:text-2xl font-bold text-text-primary outline-none"
       >
-        Message sent
+        Thank you! We&apos;ve received your inquiry.
       </motion.h3>
 
       <motion.p
-        {...fadeUp(0.92)}
-        className="mb-8 max-w-sm text-sm leading-relaxed text-text-secondary"
+        {...fadeUp(0.55)}
+        className="mb-8 max-w-md text-sm leading-relaxed text-text-secondary"
       >
-        Thanks for reaching out. One of our consultants will get back to you within 24 business
-        hours.
+        Our team will review your details and get back to you within one business day. Need urgent
+        assistance? Call us directly at{' '}
+        <a
+          href={`tel:${SITE_CONFIG.phone.replace(/\s/g, '')}`}
+          className="font-semibold text-accent hover:underline whitespace-nowrap"
+        >
+          {SITE_CONFIG.phone}
+        </a>
+        .
       </motion.p>
 
       <motion.button
         type="button"
         onClick={onReset}
-        {...fadeUp(1.05)}
-        className="btn-secondary text-sm"
+        {...fadeUp(0.65)}
+        className="btn-secondary w-full sm:w-auto justify-center text-sm"
       >
         Send another message
       </motion.button>
@@ -231,8 +240,7 @@ function ContactForm() {
       console.log(err);
       setStatus('error');
       setServerError(
-        err?.response?.data?.message ||
-          'Something went wrong. Please try again or call us directly.'
+        'Something went wrong on our side while sending your message. Please try again in a moment, or reach us directly below.'
       );
     }
   };
@@ -344,7 +352,7 @@ function ContactForm() {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.25, ease: EASE }}
               className="overflow-hidden"
             >
               <div className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-3.5 sm:p-4">
@@ -355,10 +363,23 @@ function ContactForm() {
                   className="mt-0.5 shrink-0 text-red-600"
                 />
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-semibold text-red-800">Message not sent</p>
+                  <p className="text-sm font-semibold text-red-800">
+                    Something went wrong on our side
+                  </p>
                   <p className="mt-0.5 break-words text-sm leading-relaxed text-red-700">
                     {serverError}
                   </p>
+                  <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-semibold text-red-800">
+                    <a
+                      href={`tel:${SITE_CONFIG.phone.replace(/\s/g, '')}`}
+                      className="hover:underline"
+                    >
+                      Call {SITE_CONFIG.phone}
+                    </a>
+                    <a href={`mailto:${SITE_CONFIG.email}`} className="hover:underline">
+                      Email {SITE_CONFIG.email}
+                    </a>
+                  </div>
                 </div>
                 <button
                   type="button"

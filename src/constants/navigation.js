@@ -12,6 +12,7 @@ export const NAV_LINKS = [
       { label: 'Surveillance & Access Control Solutions', path: '/it-infrastructure/security' },
       { label: 'Software Licensing', path: '/it-infrastructure/licensing' },
       { label: 'Technical Support & AMC Services', path: '/it-infrastructure/support' },
+      { label: 'Laptop / PC Repairing', path: '/it-infrastructure/laptop-repair' },
     ],
   },
   { label: 'Clients', path: '/clients' },
@@ -26,6 +27,7 @@ export const FOOTER_LINKS = {
     { label: 'Surveillance & Access Control Solutions', path: '/it-infrastructure/security' },
     { label: 'Software Licensing', path: '/it-infrastructure/licensing' },
     { label: 'Technical Support & AMC Services', path: '/it-infrastructure/support' },
+    { label: 'Laptop / PC Repairing', path: '/it-infrastructure/laptop-repair' },
   ],
   company: [
     { label: 'Home', path: '/' },

@@ -8,6 +8,7 @@ import CTABanner from '../../components/sections/CTABanner';
 import { SEO } from '../../constants/seo';
 import { SERVICES } from '../../constants/services';
 import { CLIENTS, INDUSTRIES } from '../../constants/clients';
+import RepairShowcase from '../../components/ui/RepairShowcase';
 
 const PROCESS = [
   {
@@ -152,14 +153,18 @@ function ServicesGrid() {
     hidden: {},
     visible: {
       transition: {
-        staggerChildren: shouldReduce ? 0 : 0.07,
+        staggerChildren: shouldReduce ? 0 : 0.08,
       },
     },
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 16 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: 'easeOut' } },
+    hidden: { opacity: 0, y: shouldReduce ? 0 : 18 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: shouldReduce ? 0 : 0.5, ease: [0.16, 1, 0.3, 1] },
+    },
   };
 
   return (
@@ -174,23 +179,69 @@ function ServicesGrid() {
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: '-100px' }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
+          viewport={{ once: true, margin: '-80px' }}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
         >
-          {SERVICES.map((service) => (
-            <motion.div key={service.id} variants={itemVariants}>
-              <Link to={service.path} className="card-hover flex flex-col h-full p-6 lg:p-7">
-                <div className="w-10 h-10 rounded-md bg-accent-subtle text-accent flex items-center justify-center mb-5">
-                  <DynamicIcon name={service.icon} />
+          {SERVICES.filter((service) => service.id !== 'laptop-repair').map((service) => (
+            <motion.div key={service.id} variants={itemVariants} className="h-full">
+              <Link
+                to={service.path}
+                className="group flex flex-col h-full rounded-2xl border border-border bg-bg overflow-hidden transition-all duration-300 hover:border-accent/40 hover:shadow-card-lg hover:-translate-y-1"
+              >
+                {/* Service Photo */}
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-bg-subtle border-b border-border/60">
+                  <img
+                    src={service.image}
+                    alt={service.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-300"
+                  />
+                  {/* <div className="absolute bottom-3 left-3 w-10 h-10 rounded-xl bg-bg/95 backdrop-blur-sm border border-border/80 text-accent flex items-center justify-center shadow-sm transition-transform duration-300 group-hover:scale-105">
+                    <DynamicIcon name={service.icon} size={18} />
+                  </div> */}
                 </div>
-                <h3 className="font-headings font-semibold text-text-primary text-lg mb-2">
-                  {service.title}
-                </h3>
-                <p className="text-sm text-text-secondary leading-relaxed flex-1 mb-4">
-                  {service.shortDesc}
-                </p>
-                <div className="inline-flex items-center gap-1 text-xs font-semibold text-accent">
-                  Learn more <ArrowRight size={14} strokeWidth={1.5} className="ml-0.5" />
+
+                {/* Card Content */}
+                <div className="flex flex-col flex-1 p-5 sm:p-6">
+                  <h3 className="font-headings font-bold text-text-primary text-lg sm:text-xl leading-snug mb-2 group-hover:text-accent transition-colors duration-200">
+                    {service.title}
+                  </h3>
+
+                  <p className="text-xs sm:text-sm text-text-secondary leading-relaxed line-clamp-2 mb-4">
+                    {service.shortDesc}
+                  </p>
+
+                  {/* Point-wise Features */}
+                  {service.features?.length > 0 && (
+                    <ul className="space-y-2 mb-5 flex-1">
+                      {service.features.slice(0, 4).map((point) => (
+                        <li
+                          key={point}
+                          className="flex items-start gap-2.5 text-xs sm:text-[13px] text-text-primary/85 leading-snug"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="mt-1.5 h-1.5 w-1.5 rounded-full bg-accent shrink-0"
+                          />
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {/* Footer CTA */}
+                  <div className="pt-3.5 mt-auto border-t border-border/70 flex items-center justify-between text-xs sm:text-sm font-semibold text-accent">
+                    <span>Explore Solution</span>
+                    <ArrowRight
+                      size={15}
+                      strokeWidth={1.75}
+                      className="transition-transform duration-200 group-hover:translate-x-1"
+                    />
+                  </div>
                 </div>
               </Link>
             </motion.div>
@@ -590,6 +641,7 @@ export default function HomePage() {
     <>
       <SEOHead {...SEO.home} />
       <Hero />
+      <RepairShowcase />
       <ServicesGrid />
       <WhyUs />
       <Industries />

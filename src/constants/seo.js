@@ -29,6 +29,13 @@ export const SEO = {
     keywords:
       'IT infrastructure Mumbai, server deployment, network setup, hardware procurement, data center',
   },
+  laptopRepair: {
+    title: `Laptop / PC Repairing — ${SITE_CONFIG.name}`,
+    description:
+      'Laptop and PC repair services including dead laptop repair, screen, battery, keyboard and hinge replacement, SSD/RAM upgrades, data recovery, and OS installation.',
+    keywords:
+      'laptop repair Mumbai, PC repair, screen replacement, SSD upgrade, data recovery, overheating repair',
+  },
   clients: {
     title: `Our Clients — ${SITE_CONFIG.name}`,
     description:

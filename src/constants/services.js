@@ -287,6 +287,24 @@ export const SERVICES = [
     image: s6,
     color: 'brand',
     path: '/it-infrastructure/infrastructure',
+    coverage: {
+      title: 'Infrastructure deployments across Mumbai & MMR',
+      subtitle:
+        'Full on-site office IT rollouts, server rooms, and multi-branch infrastructure setups across Mumbai’s key commercial hubs.',
+      mode: 'On-Site Mumbai & MMR',
+      sla: 'Dedicated Project Lead',
+      locations: [
+        'BKC',
+        'Andheri',
+        'Lower Parel',
+        'Powai',
+        'Goregaon',
+        'Thane',
+        'Navi Mumbai',
+        'Worli',
+        'Pan-India',
+      ],
+    },
   },
   {
     id: 'networking',
@@ -307,6 +325,24 @@ export const SERVICES = [
     image: s4,
     color: 'cyan',
     path: '/it-infrastructure/networking',
+    coverage: {
+      title: 'Enterprise networking across Mumbai business districts',
+      subtitle:
+        'Structured cabling, enterprise Wi-Fi, and secure LAN/WAN deployments engineered for zero-bottleneck connectivity.',
+      mode: 'On-Site & Remote NOC',
+      sla: '4hr Network Escalation',
+      locations: [
+        'Andheri',
+        'BKC',
+        'Bandra',
+        'Powai',
+        'Thane',
+        'Navi Mumbai',
+        'Vikhroli',
+        'Kurla',
+        'Borivali',
+      ],
+    },
   },
   {
     id: 'hardware',
@@ -327,6 +363,24 @@ export const SERVICES = [
     image: s1,
     color: 'blue',
     path: '/it-infrastructure/hardware',
+    coverage: {
+      title: 'Rapid hardware delivery & support across Mumbai',
+      subtitle:
+        'Same-day dispatch, workstation setup, and component-level hardware support from our Khar East headquarters.',
+      mode: 'Same-Day Dispatch',
+      sla: '4hr On-Site Support',
+      locations: [
+        'Khar & Bandra',
+        'Andheri',
+        'Goregaon',
+        'Malad',
+        'Kandivali',
+        'Borivali',
+        'Dadar',
+        'Lower Parel',
+        'Thane',
+      ],
+    },
   },
   {
     id: 'security',
@@ -347,6 +401,24 @@ export const SERVICES = [
     image: s3,
     color: 'red',
     path: '/it-infrastructure/security',
+    coverage: {
+      title: 'Surveillance & access control across Mumbai & MMR',
+      subtitle:
+        'Site surveys, CCTV cabling, NVR configuration, and biometric access installations for offices, warehouses, and retail.',
+      mode: 'Site Survey Included',
+      sla: '48hr Installation Window',
+      locations: [
+        'Andheri MIDC',
+        'BKC',
+        'Thane',
+        'Navi Mumbai',
+        'Goregaon',
+        'Kurla',
+        'Powai',
+        'Vasai-Virar',
+        'Taloja',
+      ],
+    },
   },
   {
     id: 'licensing',
@@ -367,6 +439,23 @@ export const SERVICES = [
     image: s2,
     color: 'sky',
     path: '/it-infrastructure/licensing',
+    coverage: {
+      title: 'Authorized software licensing across India',
+      subtitle:
+        'Instant digital provisioning, compliance audits, and remote deployment for Microsoft 365, Adobe, and Tally.',
+      mode: 'Pan-India Digital & On-Site',
+      sla: 'Same-Day Provisioning',
+      locations: [
+        'Mumbai HQ',
+        'Pune',
+        'Bengaluru',
+        'Delhi NCR',
+        'Hyderabad',
+        'Ahmedabad',
+        'Chennai',
+        'Remote India',
+      ],
+    },
   },
   {
     id: 'support',
@@ -387,6 +476,53 @@ export const SERVICES = [
     image: s5,
     color: 'violet',
     path: '/it-infrastructure/support',
+    coverage: {
+      title: 'On-site AMC in Mumbai & 24×7 remote support',
+      subtitle:
+        'Preventive maintenance visits across Mumbai & MMR paired with instant remote helpdesk coverage for distributed teams.',
+      mode: 'On-Site + Remote Helpdesk',
+      sla: '4hr Avg. Response SLA',
+      locations: [
+        'Bandra & Khar',
+        'Andheri',
+        'BKC',
+        'Powai',
+        'Lower Parel',
+        'Goregaon',
+        'Thane',
+        'Navi Mumbai',
+        'Pan-India',
+      ],
+    },
+  },
+  {
+    id: 'laptop-repair',
+    icon: 'Laptop',
+    title: 'Laptop / PC Repairing',
+    shortDesc:
+      'Repairs for dead laptops, overheating, slow performance, battery, keyboard, hinge and screen issues, plus SSD/RAM upgrades, data recovery and OS installation, with online/remote support available.',
+    description:
+      'Get your laptop or PC back to working order with our repair services. We fix common hardware and software issues, from dead laptops and overheating to screen, keyboard and hinge replacements, and handle upgrades, data recovery and backup. Many technical issues can also be resolved remotely through a call or online support.',
+    features: [
+      'Dead laptop repair',
+      'Battery & keyboard replacement',
+      'Screen / display replacement',
+      'Hinge repair',
+      'Overheating & performance issues',
+      'SSD / RAM upgrades',
+      'Data recovery & backup',
+      'OS & software installation',
+    ],
+    image: s1,
+    color: 'blue',
+    path: '/it-infrastructure/laptop-repair',
+    coverage: {
+      title: 'Laptop & PC repair support',
+      subtitle: 'Hardware repairs and upgrades, with online and remote help for technical issues.',
+      mode: 'Repair & Remote Support',
+      sla: 'Call or Online Support',
+      locations: ['Khar & Bandra', 'Andheri', 'Goregaon', 'Malad', 'Borivali', 'Dadar', 'Thane'],
+    },
   },
 ];
 
@@ -972,5 +1108,95 @@ export const SUPPORT_SERVICES = [
       'Priority assistance',
       'Year-round operation',
     ],
+  },
+];
+
+export const LAPTOP_REPAIR_SERVICES = [
+  {
+    id: 'no-power-repair',
+    icon: 'Power',
+    title: 'Dead Laptop & No Power Repair',
+    description:
+      'Fault finding for laptops that will not start, covering the charger, battery, memory and motherboard before any part is replaced.',
+    specs: [
+      'Power fault diagnosis',
+      'Charger & port checks',
+      'RAM reseating',
+      'Motherboard inspection',
+    ],
+  },
+  {
+    id: 'screen-replacement',
+    icon: 'Monitor',
+    title: 'Screen & Display Replacement',
+    description:
+      'Replacement and repair for cracked, flickering or blank laptop screens and other display faults.',
+    specs: ['Cracked screens', 'Dead pixels', 'Backlight faults', 'Display cable checks'],
+  },
+  {
+    id: 'performance-tune-up',
+    icon: 'Gauge',
+    title: 'Slow Performance Fix',
+    description:
+      'A tune-up for slow or freezing systems, clearing software clutter and identifying hardware that is holding the machine back.',
+    specs: [
+      'Junk file cleanup',
+      'Virus & malware removal',
+      'Startup optimisation',
+      'Upgrade advice',
+    ],
+  },
+  {
+    id: 'keyboard-hinge-repair',
+    icon: 'Keyboard',
+    title: 'Keyboard, Trackpad & Hinge Repair',
+    description:
+      'Repair or replacement of faulty keys, unresponsive trackpads and loose or broken hinges.',
+    specs: ['Keyboard replacement', 'Trackpad faults', 'Hinge repair', 'Internal cable refitting'],
+  },
+  {
+    id: 'battery-replacement',
+    icon: 'BatteryCharging',
+    title: 'Battery Replacement',
+    description:
+      'Battery testing and replacement for laptops that drain quickly, do not charge or shut down unexpectedly.',
+    specs: [
+      'Battery health check',
+      'Compatible replacements',
+      'Charging fault checks',
+      'Post-fit testing',
+    ],
+  },
+  {
+    id: 'data-recovery-backup',
+    icon: 'HardDrive',
+    title: 'Data Recovery & Backup',
+    description:
+      'Help retrieving files after accidental deletion, system crashes or drive problems, and backing them up safely. Recovery depends on the condition of the drive.',
+    specs: ['Deleted file recovery', 'Failing drive support', 'External backup', 'Data transfer'],
+  },
+  {
+    id: 'os-software-installation',
+    icon: 'Download',
+    title: 'OS & Software Installation',
+    description:
+      'Fresh installation or repair of your operating system, with drivers and the essential applications you need.',
+    specs: ['OS installation', 'Driver setup', 'Software installation', 'Remote assistance'],
+  },
+  {
+    id: 'overheating-repair',
+    icon: 'Fan',
+    title: 'Overheating & Fan Service',
+    description:
+      'Internal cleaning and cooling system service for laptops that run hot, make loud fan noise or shut down.',
+    specs: ['Dust cleaning', 'Thermal paste renewal', 'Fan replacement', 'Temperature testing'],
+  },
+  {
+    id: 'ssd-ram-upgrade',
+    icon: 'Cpu',
+    title: 'SSD & RAM Upgrades',
+    description:
+      'Faster storage and more memory to improve speed and extend the useful life of your laptop or PC.',
+    specs: ['Compatibility check', 'SSD installation', 'RAM upgrade', 'OS & data migration'],
   },
 ];
