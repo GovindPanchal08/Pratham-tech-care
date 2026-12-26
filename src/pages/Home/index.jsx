@@ -9,6 +9,8 @@ import { SEO } from '../../constants/seo';
 import { SERVICES } from '../../constants/services';
 import { CLIENTS, INDUSTRIES } from '../../constants/clients';
 import RepairShowcase from '../../components/ui/RepairShowcase';
+import heroBg from '../../assets/hero-bg.jpg';
+import heroBgMobile from '../../assets/hero-bg-mobile.jpg';
 
 const PROCESS = [
   {
@@ -60,19 +62,41 @@ function Hero() {
   };
 
   return (
-    <section className="relative bg-bg  py-12 lg:py-20 overflow-hidden">
-      <div className="container-xl">
+    <section className="relative bg-bg py-10 sm:py-16 lg:py-24 overflow-hidden">
+      {/* Responsive Background Image (portrait on mobile, landscape on md+) */}
+      <picture aria-hidden="true" className="pointer-events-none">
+        <source media="(min-width: 768px)" srcSet={heroBg} />
+        <img
+          src={heroBgMobile}
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover object-center md:object-right"
+        />
+      </picture>
+
+      {/* Left-side linear opacity fade into bg */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-r from-bg via-bg/85 to-bg/50 sm:via-bg/80 sm:to-bg/30 lg:from-bg lg:via-bg/85 lg:to-transparent"
+      />
+
+      {/* Bottom fade so the image blends seamlessly without a hard box edge */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-20 sm:h-28 lg:h-36 bg-gradient-to-t from-bg via-bg/70 to-transparent"
+      />
+
+      <div className="relative container-xl">
         <motion.div
           variants={containerVariants}
           initial="hidden"
           animate="visible"
           className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center"
         >
-          <div className="lg:col-span-7 flex flex-col justify-center text-left">
+          <div className="lg:col-span-7 flex flex-col justify-center text-left min-w-0">
             {/* Title */}
             <motion.h1
               variants={itemVariants}
-              className="font-headings text-3xl sm:text-4xl lg:text-5xl font-extrabold text-text-primary tracking-tight leading-[1.1] mb-6"
+              className="font-headings text-2xl sm:text-4xl lg:text-5xl font-extrabold text-text-primary tracking-tight leading-[1.12] sm:leading-[1.1] mb-4 sm:mb-6 text-balance"
             >
               Empowering Businesses Through{' '}
               <span className="text-accent">Reliable IT Solutions</span>.
@@ -81,7 +105,7 @@ function Hero() {
             {/* Subtext */}
             <motion.p
               variants={itemVariants}
-              className="text-sm sm:text-base text-text-secondary leading-relaxed max-w-xl mb-8 font-sans"
+              className="text-sm sm:text-base text-text-secondary leading-relaxed max-w-xl mb-6 sm:mb-8 font-sans"
             >
               Helping organizations stay connected, secure, and productive through dependable
               technology services and expert technical support. We take the complexity out of IT, so
@@ -89,13 +113,16 @@ function Hero() {
             </motion.p>
 
             {/* Buttons */}
-            <motion.div variants={itemVariants} className="flex flex-wrap items-center gap-4 mb-10">
-              <Link to="/contact" className="btn-primary rounded-full">
+            <motion.div
+              variants={itemVariants}
+              className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 mb-8 sm:mb-10"
+            >
+              <Link to="/contact" className="btn-primary rounded-full w-full sm:w-auto justify-center">
                 Get a Free Consultation
               </Link>
               <Link
                 to="/services"
-                className="btn-secondary text-secondary bg-secondary/20 border-secondary rounded-full bg-transparent"
+                className="btn-secondary text-secondary bg-secondary/20 border-secondary rounded-full bg-transparent w-full sm:w-auto justify-center"
               >
                 Explore Services
               </Link>
@@ -104,37 +131,37 @@ function Hero() {
             {/* Stats Row */}
             <motion.div
               variants={itemVariants}
-              className="grid grid-cols-2 sm:grid-cols-4 gap-2  pt-4 sm:pt-10"
+              className="grid grid-cols-2 sm:grid-cols-4 gap-x-4 gap-y-5 sm:gap-4 pt-4 sm:pt-8"
             >
-              <div>
-                <div className="font-display text-2xl sm:text-3xl font-semibold text-text-primary">
+              <div className="min-w-0">
+                <div className="font-display text-2xl sm:text-3xl font-semibold text-text-primary tabular-nums">
                   75+
                 </div>
-                <div className="text-[10px] sm:text-xs font-semibold text-text-secondary mt-1">
+                <div className="text-[11px] sm:text-xs font-semibold text-text-secondary mt-1">
                   Projects
                 </div>
               </div>
-              <div>
-                <div className="font-display text-2xl sm:text-3xl font-semibold text-text-primary">
+              <div className="min-w-0">
+                <div className="font-display text-2xl sm:text-3xl font-semibold text-text-primary tabular-nums">
                   10+
                 </div>
-                <div className="text-[10px] sm:text-xs font-semibold text-text-secondary mt-1">
-                  Years of Director's Experience
+                <div className="text-[11px] sm:text-xs font-semibold text-text-secondary mt-1 leading-snug">
+                  Years of Director&apos;s Experience
                 </div>
               </div>
-              <div>
-                <div className="font-display text-2xl sm:text-3xl font-semibold text-text-primary">
+              <div className="min-w-0">
+                <div className="font-display text-2xl sm:text-3xl font-semibold text-text-primary tabular-nums">
                   99.9%
                 </div>
-                <div className="text-[10px] sm:text-xs font-semibold text-text-secondary mt-1">
+                <div className="text-[11px] sm:text-xs font-semibold text-text-secondary mt-1">
                   Uptime
                 </div>
               </div>
-              <div>
-                <div className="font-display text-2xl sm:text-3xl font-semibold text-text-primary">
+              <div className="min-w-0">
+                <div className="font-display text-2xl sm:text-3xl font-semibold text-text-primary tabular-nums">
                   25+
                 </div>
-                <div className="text-[10px] sm:text-xs font-semibold text-text-secondary mt-1">
+                <div className="text-[11px] sm:text-xs font-semibold text-text-secondary mt-1">
                   Clients
                 </div>
               </div>

@@ -202,7 +202,7 @@ import s3 from '../assets/s3.png';
 import s4 from '../assets/s4.png';
 import s5 from '../assets/s5.png';
 import s6 from '../assets/s6.png';
-
+import laptop from '../assets/repair/workshop.webp';
 export const SUPPORT_PLANS = [
   {
     name: 'Bronze',
@@ -513,7 +513,7 @@ export const SERVICES = [
       'Data recovery & backup',
       'OS & software installation',
     ],
-    image: s1,
+    image: laptop,
     color: 'blue',
     path: '/it-infrastructure/laptop-repair',
     coverage: {
